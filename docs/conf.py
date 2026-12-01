@@ -54,6 +54,14 @@ suppress_warnings = ['myst.header']
 # The suffix(es) of source filenames.
 source_suffix = ['.rst', '.md']
 
+# The docstrings wrap variable names in single backticks. Napoleon renders the name of
+# each entry in a `Parameters:` block in bold, so the default role must be `strong` for a
+# mention of that same name in the surrounding prose to match it. Double backticks mark
+# code expressions, and italics mark math symbols that are not variable names, such as
+# *x*-axis. An API symbol that should link to its own entry carries an explicit role
+# instead.
+default_role = 'strong'
+
 # -- Options for HTML output -------------------------------------------------
 
 # The theme to use for HTML and HTML Help pages.
