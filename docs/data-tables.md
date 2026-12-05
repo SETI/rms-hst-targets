@@ -73,7 +73,9 @@ the body will not be recognized.
 ## `_HST_PROGRAM_OVERRIDES.py`
 
 Per-observation corrections, keyed by `TARG_ID` such as `"13936_1"`, or by
-program with a wildcard, `"13936_*"`. The value is a dictionary whose entries
+program with a wildcard, `"13936_*"`. An exposure whose `TARG_ID` is empty, such
+as an internal FOS exposure, is keyed by program and `TARGNAME` instead, e.g.,
+`"2569:TALED"`. The value is a dictionary whose entries
 replace or supplement the SPT header's own. Beyond plain keyword replacement it
 supports `"dict"` (describe an additional body outright) and `"addition"` (add a
 named body to every observation of a program).

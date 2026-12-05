@@ -137,7 +137,9 @@ generalization exists — add an entry to `SPT_REPAIRS` in
 `src/targets/_HST_PROGRAM_OVERRIDES.py`, keyed by `TARG_ID`:
 
 * `'12345_6'` matches one target of one program; `'12345_*'` matches every
-  target of the program. Exact keys win over wildcards.
+  target of the program. Exact keys win over wildcards. An exposure with an
+  empty `TARG_ID` is matched by program and `TARGNAME` instead, e.g.,
+  `'2569:TALED'`.
 * The value is a **dict of keyword replacements** applied to a copy of the
   header before anything else runs. Established uses:
 
