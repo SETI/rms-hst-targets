@@ -668,6 +668,34 @@ def test_occultation_adds_occulted_star() -> None:
     assert '2MASS J19000829-2039378' in arrokoth
 
 
+# The targets of program 1081, the HSP occultation of GSC 6323-01396 by Saturn's rings,
+# from their SPT headers: (header fields, expected bodies). None names a solar system
+# body, so each fails without the '1081_*' override.
+_HSP_1081_TARGETS: list[tuple[dict[str, Any], list[str]]] = [
+    ({'FILENAME': 'v0rr6401t_shf.fits', 'TARG_ID': '1081_11', 'TARGNAME': 'GSC6323-01396',
+      'TARDESCR': 'STAR TO BE OCCULTED BY SATURN. CLOSE APPROACH AT 2-OCT-91:04:57',
+      'RA_TARG': 302.6263916667, 'DEC_TARG': -20.61328055556},
+     ['Saturn Rings', 'Saturn', 'Saturn System', 'GSC 06323-01396']),
+    ({'FILENAME': 'v0rr6301t_shf.fits', 'TARG_ID': '1081_12', 'TARGNAME': 'GSC6327-00161',
+      'TARDESCR': 'OFFSET TARGET FOR GSC6323-01396', 'RA_TARG': 302.6369625,
+      'DEC_TARG': -20.63743888889},
+     ['Saturn Rings', 'GSC 06323-01396']),
+    ({'FILENAME': 'v0rr0101t_shf.fits', 'TARG_ID': '1081_13', 'TARGNAME': 'DARK-PMT',
+      'RA_TARG': 246.7958333333, 'DEC_TARG': -24.32055555556},
+     ['Saturn Rings', 'GSC 06323-01396']),
+]
+
+
+@pytest.mark.parametrize(('fields', 'expected'), _HSP_1081_TARGETS,
+                         ids=[f[0]['TARGNAME'] for f in _HSP_1081_TARGETS])
+def test_hsp_saturn_rings_occultation_1081(fields: dict[str, Any],
+                                           expected: list[str]) -> None:
+    header = dict(fields, TAR_TYPE='POINT TARGET', PROPOSID=1081)
+    bodies = identify_target_dicts([header])
+    assert [b['full_name'] for b in bodies] == expected
+    assert bodies[-1]['ttype'] == '*'
+
+
 def test_standard_body_plus_co_observed_comet_via_override() -> None:
     # Program 13936 target 13936_1 is "Mars during the Comet Siding Spring encounter"
     # (STD=MARS); the comet C/2013 A1 is named only in TARDESCR. A '13936_1' override adds

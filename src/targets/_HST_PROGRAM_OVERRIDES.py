@@ -79,6 +79,24 @@ _HST_PROGRAM_OVERRIDES = {
     # supplied as an added 'dict'. Because the 'dict' has no 'done' flag, the mechanism
     # appends it to the identified bodies rather than replacing them. The occulted-star
     # identities come from Gaia DR3 cross-matches of the occulted-star pointings.
+    # Program 1081 (Bless), "Saturn Ring Dynamics": the 1991 Oct 2-3 occultation of
+    # GSC 6323-01396 by Saturn's rings (Elliot et al. 1993, AJ 106, 2544). The program's
+    # targets are the occulted star (1081_11), an offset star used to acquire it
+    # (1081_12, GSC6327-00161, not in SIMBAD), an HSP dark (1081_13), and the Saturn sky
+    # background (1081_18); all record the rings and the occulted star.
+    '1081_*'  : {'MT_LV1_1': 'STD=SATURN RINGS',        # HSP Saturn-rings occultation
+                 'dict': {'ttype'      : TT.STAR,
+                          'full_name'  : 'GSC 06323-01396',
+                          'aliases'    : ['2MASS J20103034-2036477', 'TIC 188385434',
+                                          'RAVE J201030.3-203648',
+                                          'Gaia DR3 6854298557767766144',
+                                          'Gaia DR2 6854298557767766144'],
+                          'description': ['Based on the SIMBAD Astronomical Database',
+                                          'Right Ascension, ICRS coord, ep=J2000: '
+                                          '20 hours 10 minutes 30.3554281944 seconds',
+                                          'Declination, ICRS coord, ep=J2000: '
+                                          '-20 degrees 36 minutes 47.713915332 seconds']}},
+
     '2771_*'  : {'MT_LV1_1': 'STD=SATURN RINGS',        # HSP Saturn-rings occultation
                  'dict': {'ttype'      : TT.STAR,
                           'full_name'  : 'GSC 06323-01466',
