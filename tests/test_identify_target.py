@@ -12,6 +12,7 @@ from astropy.io import fits
 from SPT_TESTS import SPT_TESTS
 
 from targets import (
+    NotPlanetaryError,
     TargetIdentificationFailure,
     identify_target_dicts,
     identify_targets,
@@ -696,6 +697,90 @@ def test_hsp_saturn_rings_occultation_1081(fields: dict[str, Any],
     assert bodies[-1]['ttype'] == '*'
 
 
+# HSP occultation targets that name a star but not the occulting body: (header fields,
+# expected bodies). The star's own target records the body and the star; the offset
+# pointing used to acquire it records the body only.
+_HSP_STAR_TARGETS: list[tuple[dict[str, Any], list[str]]] = [
+    ({'FILENAME': 'v0zf0401t_shf.fits', 'TARG_ID': '1083_11', 'TARGNAME': 'U102',
+      'TARDESCR': 'STAR;K III-I;', 'RA_TARG': 287.5260729991, 'DEC_TARG': -22.89815163581},
+     ['Uranus', '2MASS J19100612-2253515']),
+    ({'FILENAME': 'v0zf0301t_shf.fits', 'TARG_ID': '1083_12', 'TARGNAME': 'U102-OFFSET',
+      'TARDESCR': 'STAR;K III-I;', 'RA_TARG': 287.5154523111, 'DEC_TARG': -22.88559811158},
+     ['Uranus']),
+    ({'FILENAME': 'v0xt0203t_shf.fits', 'TARG_ID': '1086_10', 'TARGNAME': 'P17',
+      'TARDESCR': 'STAR TO BE OCCULTED BY PLUTO. CLOSE APPROACH AT 21-MAY-92;',
+      'RA_TARG': 232.9297083333, 'DEC_TARG': -3.36325},
+     ['Pluto', '2MASS J15314315-0321479']),
+    ({'FILENAME': 'v0xt0201t_shf.fits', 'TARG_ID': '1086_12', 'TARGNAME': 'P17-OFFSET',
+      'TARDESCR': 'OFFSET STAR TO BE ACQUIRED;', 'RA_TARG': 232.917025,
+      'DEC_TARG': -3.374952777778},
+     ['Pluto']),
+    ({'FILENAME': 'v0z00a01t_shf.fits', 'TARG_ID': '4015_12', 'TARGNAME': 'TR24',
+      'TARDESCR': 'STAR TO BE OCCULTED BY TRITON. CLOSE APPROACH AT 21-JUL-92;',
+      'RA_TARG': 288.7041542, 'DEC_TARG': -21.57035833333},
+     ['Triton', '2MASS J19144902-2134128']),
+    ({'FILENAME': 'v0z00901t_shf.fits', 'TARG_ID': '4015_13', 'TARGNAME': 'TR24-OFFSET',
+      'TARDESCR': 'OFFSET TARGET FOR TR24;', 'RA_TARG': 288.7043833333,
+      'DEC_TARG': -21.57398888889},
+     ['Triton']),
+    ({'FILENAME': 'v0z00g01t_shf.fits', 'TARG_ID': '4015_14', 'TARGNAME': 'TR30',
+      'TARDESCR': 'STAR TO BE OCCULTED BY TRITON. CLOSE APPROACH AT 27-AUG-92;',
+      'RA_TARG': 287.8257084, 'DEC_TARG': -21.69402222},
+     ['Triton', '2MASS J19111805-2141392']),
+    ({'FILENAME': 'v0z00f01t_shf.fits', 'TARG_ID': '4015_15', 'TARGNAME': 'TR30-OFFSET',
+      'TARDESCR': 'OFFSET TARGET FOR TR30;', 'RA_TARG': 287.8298126,
+      'DEC_TARG': -21.68598889},
+     ['Triton']),
+    ({'FILENAME': 'v0zl0401t_shf.fits', 'TARG_ID': '4076_11', 'TARGNAME': 'N61',
+      'TARDESCR': 'STAR;K III-I;', 'RA_TARG': 288.9920625, 'DEC_TARG': -21.53692222222},
+     ['Neptune', '2MASS J19155812-2132125']),
+    ({'FILENAME': 'v0zl0301t_shf.fits', 'TARG_ID': '4076_12', 'TARGNAME': 'N61-OFFSET',
+      'TARDESCR': 'STAR;K III-I;', 'RA_TARG': 288.9746708333, 'DEC_TARG': -21.53846111111},
+     ['Neptune']),
+    ({'FILENAME': 'v15k0401t_shf.fits', 'TARG_ID': '4198_13', 'TARGNAME': 'N63',
+      'TARDESCR': 'STAR TO BE OCCULTED BY NEPTUNE. CLOSE APPROACH AT 18-NOV-92;',
+      'RA_TARG': 288.3335375, 'DEC_TARG': -21.67686388889},
+     ['Neptune', '2MASS J19131989-2140370']),
+    ({'FILENAME': 'v15k0301t_shf.fits', 'TARG_ID': '4198_14', 'TARGNAME': 'N63-OFFSET',
+      'TARDESCR': 'OFFSET TARGET FOR N63;', 'RA_TARG': 288.3338875,
+      'DEC_TARG': -21.69785833333},
+     ['Neptune']),
+]
+
+
+@pytest.mark.parametrize(('fields', 'expected'), _HSP_STAR_TARGETS,
+                         ids=[f[0]['TARGNAME'] for f in _HSP_STAR_TARGETS])
+def test_hsp_occulted_star_targets(fields: dict[str, Any], expected: list[str]) -> None:
+    # Without an override these fail: the header names a star but no solar system body
+    header = dict(fields, TAR_TYPE='POINT TARGET',
+                  PROPOSID=int(fields['TARG_ID'].partition('_')[0]))
+    bodies = identify_target_dicts([header])
+    assert [b['full_name'] for b in bodies] == expected
+    if len(bodies) == 2:
+        assert bodies[1]['ttype'] == '*'
+
+
+def test_override_keyed_by_program_and_targname() -> None:
+    # An exposure with no TARG_ID is keyed by program and TARGNAME. The FOS "TALED"
+    # exposure of 2569, RA/dec 0,0 and no description, sits within an acquisition of Pluto.
+    taled = next(h for h in _SPT['y11e0c'] if h['TARGNAME'] == 'TALED')
+    assert taled['TARG_ID'] == ''
+    bodies = identify_target_dicts([dict(taled)])
+    assert [b['full_name'] for b in bodies] == ['Pluto']
+
+    # The key is specific to the program: the same name elsewhere is still not planetary
+    other = dict(taled, FILENAME='y99z0103t_shf.fits', PROPOSID=9999)
+    with pytest.raises(NotPlanetaryError, match='does not describe a moving target'):
+        identify_target_dicts([other])
+
+
+def test_parallel_any_exposure_resolves_to_tracked_body() -> None:
+    # The ACS/WFC parallels of 9991, TARGNAME "ANY", track 1999 RZ253 with the HRC images
+    any_header = next(h for h in _SPT['j8sn10'] if h['TARGNAME'] == 'ANY')
+    bodies = identify_target_dicts([dict(any_header)])
+    assert [b['full_name'] for b in bodies] == ['66652 Borasisi']
+
+
 def test_standard_body_plus_co_observed_comet_via_override() -> None:
     # Program 13936 target 13936_1 is "Mars during the Comet Siding Spring encounter"
     # (STD=MARS); the comet C/2013 A1 is named only in TARDESCR. A '13936_1' override adds
@@ -743,11 +828,11 @@ def test_no_target_sentinels() -> None:
 
 
 def test_internal_calibration_targnames() -> None:
-    # Lamp/calibration exposures (COS "WAVE", FOS "TALED") are not sky targets
+    # Lamp/calibration exposures (COS "WAVE") are not sky targets. (Program 2569's FOS
+    # "TALED" exposures are, too, but an override assigns them the Pluto they were taken
+    # with; see test_override_keyed_by_program_and_targname.)
     with pytest.raises(TargetIdentificationFailure):
         identify_target_dicts([_header('17780/lfee01fgq_spt.fits')])
-    with pytest.raises(TargetIdentificationFailure):
-        identify_target_dicts([_header('2569/y11e0c03t_shf.fits')])
     with pytest.raises(TargetIdentificationFailure):
         identify_target_dicts([{'FILENAME': 'x.fits', 'TARGNAME': 'DARK', 'TARG_ID': '1_1'}])
 

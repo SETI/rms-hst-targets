@@ -6,6 +6,8 @@
 The key is the TARG_ID (e.g., "13936_1") for which information is to be added.
 Alternatively, you can replace the trailing digit by an asterisk (e.g., "13936_*", in
 which case the information is added to every observation of the program.
+An exposure whose TARG_ID is empty, such as an internal FOS exposure, is keyed instead by
+its program and TARGNAME, joined by a colon (e.g., "2569:TALED").
 
 The returned value is a dictionary, in which values given here update the values in the
 original SPT header.
@@ -31,6 +33,82 @@ _NH_SURVEY_DICT = {
     'full_name'  : 'New Horizons survey field',
     'description': ['KBO survey field from the search for a New Horizons flyby '
                     'candidate.']
+}
+
+# Occulted stars of the HSP occultation programs below, identified by the Gaia DR3 source
+# nearest the header's RA_TARG/DEC_TARG (within 2.3 arcsec, and the brightest within 12
+# arcsec), with its 2MASS cross-match.
+
+# U102, occulted by Uranus (1083)
+_U102_DICT = {
+    'ttype'      : TT.STAR,
+    'full_name'  : '2MASS J19100612-2253515',
+    'aliases'    : ['Gaia DR3 4080535521835241856'],
+    'description': ['Based on the Gaia DR3 catalog',
+                    'Right Ascension, ICRS coord, ep=J2000: '
+                    '19 hours 10 minutes 06.1386902 seconds',
+                    'Declination, ICRS coord, ep=J2000: '
+                    '-22 degrees 53 minutes 51.769932 seconds']
+}
+
+# P17, occulted by Pluto (1086)
+_P17_DICT = {
+    'ttype'      : TT.STAR,
+    'full_name'  : '2MASS J15314315-0321479',
+    'aliases'    : ['Gaia DR3 4402102338917238272'],
+    'description': ['Based on the Gaia DR3 catalog',
+                    'Right Ascension, ICRS coord, ep=J2000: '
+                    '15 hours 31 minutes 43.1477233 seconds',
+                    'Declination, ICRS coord, ep=J2000: '
+                    '-03 degrees 21 minutes 47.867077 seconds']
+}
+
+# TR24, occulted by Triton (4015)
+_TR24_DICT = {
+    'ttype'      : TT.STAR,
+    'full_name'  : '2MASS J19144902-2134128',
+    'aliases'    : ['Gaia DR3 4081284186169534336'],
+    'description': ['Based on the Gaia DR3 catalog',
+                    'Right Ascension, ICRS coord, ep=J2000: '
+                    '19 hours 14 minutes 49.0285311 seconds',
+                    'Declination, ICRS coord, ep=J2000: '
+                    '-21 degrees 34 minutes 13.085959 seconds']
+}
+
+# TR30, occulted by Triton (4015)
+_TR30_DICT = {
+    'ttype'      : TT.STAR,
+    'full_name'  : '2MASS J19111805-2141392',
+    'aliases'    : ['Gaia DR3 4081223579899342720'],
+    'description': ['Based on the Gaia DR3 catalog',
+                    'Right Ascension, ICRS coord, ep=J2000: '
+                    '19 hours 11 minutes 18.0462746 seconds',
+                    'Declination, ICRS coord, ep=J2000: '
+                    '-21 degrees 41 minutes 39.354081 seconds']
+}
+
+# N61, occulted by Neptune (4076)
+_N61_DICT = {
+    'ttype'      : TT.STAR,
+    'full_name'  : '2MASS J19155812-2132125',
+    'aliases'    : ['Gaia DR3 4081100537673342720'],
+    'description': ['Based on the Gaia DR3 catalog',
+                    'Right Ascension, ICRS coord, ep=J2000: '
+                    '19 hours 15 minutes 58.1276851 seconds',
+                    'Declination, ICRS coord, ep=J2000: '
+                    '-21 degrees 32 minutes 12.616847 seconds']
+}
+
+# N63, occulted by Neptune (4198)
+_N63_DICT = {
+    'ttype'      : TT.STAR,
+    'full_name'  : '2MASS J19131989-2140370',
+    'aliases'    : ['Gaia DR3 4081261165144832256'],
+    'description': ['Based on the Gaia DR3 catalog',
+                    'Right Ascension, ICRS coord, ep=J2000: '
+                    '19 hours 13 minutes 19.9025589 seconds',
+                    'Declination, ICRS coord, ep=J2000: '
+                    '-21 degrees 40 minutes 37.178521 seconds']
 }
 
 _HST_PROGRAM_OVERRIDES = {
@@ -73,6 +151,16 @@ _HST_PROGRAM_OVERRIDES = {
                                                         # all other elements match
                                                         # (118228) 1996 TQ66
     '15108_1'   : {'TARGNAME': 'K14Od3S'},              # was "K14OD3S" (capitalized)
+    '9991_1'  : {'TARGNAME': 'KBO1999RZ253'},           # was "ANY" on the ACS/WFC
+                                                        # exposures taken in parallel with
+                                                        # the HRC images of 1999 RZ253,
+                                                        # which track it with the same
+                                                        # TARG_ID and elements
+
+    # Internal exposure with no TARG_ID, taken within an acquisition of Pluto (2569)
+    '2569:TALED': {'MT_LV1_1': 'STD=PLUTO'},            # FOS, RA/dec 0,0, no TARDESCR;
+                                                        # one per visit, between the Pluto
+                                                        # exposures of 2569_10 and 2569_11
 
     # Occultation studies. Each occultation records two targets: the occulting body (set
     # via MT_LV1_1='STD=...', or by name for the Arrokoth campaign) plus the occulted star,
@@ -245,6 +333,25 @@ _HST_PROGRAM_OVERRIDES = {
                                           '19 hours 00 minutes 08.2914738 seconds',
                                           'Declination, ICRS coord, ep=J2000: '
                                           '-20 degrees 39 minutes 37.975240 seconds']}},
+
+    # HSP stellar occultations in which neither the occulted star nor the offset pointing
+    # used to acquire it names the occulting body (TARDESCR "STAR;K III-I;", "STAR TO BE
+    # OCCULTED BY TRITON...", "OFFSET TARGET FOR N63;"). As in 4257, the star's own target
+    # records the body and the star, and the offset target records the body; the program's
+    # other targets (the body's center and the background beside it) are identified from
+    # their headers.
+    '1083_11' : {'MT_LV1_1': 'STD=URANUS', 'dict': _U102_DICT},     # U102
+    '1083_12' : {'MT_LV1_1': 'STD=URANUS'},                         # U102-OFFSET
+    '1086_10' : {'MT_LV1_1': 'STD=PLUTO', 'dict': _P17_DICT},       # P17
+    '1086_12' : {'MT_LV1_1': 'STD=PLUTO'},                          # P17-OFFSET
+    '4015_12' : {'MT_LV1_1': 'STD=TRITON', 'dict': _TR24_DICT},     # TR24
+    '4015_13' : {'MT_LV1_1': 'STD=TRITON'},                         # TR24-OFFSET
+    '4015_14' : {'MT_LV1_1': 'STD=TRITON', 'dict': _TR30_DICT},     # TR30
+    '4015_15' : {'MT_LV1_1': 'STD=TRITON'},                         # TR30-OFFSET
+    '4076_11' : {'MT_LV1_1': 'STD=NEPTUNE', 'dict': _N61_DICT},     # N61
+    '4076_12' : {'MT_LV1_1': 'STD=NEPTUNE'},                        # N61-OFFSET
+    '4198_13' : {'MT_LV1_1': 'STD=NEPTUNE', 'dict': _N63_DICT},     # N63
+    '4198_14' : {'MT_LV1_1': 'STD=NEPTUNE'},                        # N63-OFFSET
 
     # Co-observed small body named only in free text. Target 13936_1 is "Mars during the
     # Comet Siding Spring encounter" (STD=MARS); the comet C/2013 A1 (Siding Spring) is

@@ -18,7 +18,7 @@ plain dictionary. It uses these keywords:
 
 | Keyword | Meaning |
 | ------- | ------- |
-| `TARG_ID` | `"<program>_<target>"`, e.g. `"12535_3"` — keys the per-program overrides |
+| `TARG_ID` | `"<program>_<target>"`, e.g. `"12535_3"` — keys the per-program overrides (when it is empty, `PROPOSID` and `TARGNAME` do) |
 | `TARGNAME` | Free-form target name chosen by the proposer |
 | `TARDESCR`, `TARDESC2`–`TARDESC9` | Semicolon-separated target description |
 | `TARKEY1`–`TARKEY9` | Target keywords (category words, alternate names) |

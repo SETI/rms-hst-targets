@@ -362,7 +362,7 @@ def identify_target_dicts(
         header: The SPT/SHF header, either an astropy.io.fits.Header or a plain
             dictionary of keyword values. The keywords used are TARG_ID, TARGNAME,
             TARDESCR/TARDESC*, TARKEY1-9, MT_LV1_*, MT_LV2_*, RA_TARG, DEC_TARG,
-            PSTRTIME, and PSTPTIME.
+            PSTRTIME, and PSTPTIME, plus PROPOSID when TARG_ID is empty.
         comet_rms: Upper limit on the fractional root-mean-square discrepancy between
             the header orbital elements and those of an identified comet.
         mp_rms: Upper limit on the fractional root-mean-square discrepancy between the
@@ -411,6 +411,13 @@ def identify_target_dicts(
     for header in unique_headers:
         targ_id = str(header.get('TARG_ID', ''))
         keys = [targ_id, targ_id.partition('_')[0] + '_*']
+        # An exposure with no TARG_ID, such as an internal FOS exposure, is keyed by program
+        # and TARGNAME instead, e.g. "2569:TALED"
+        if not targ_id.strip():
+            program = str(header.get('PROPOSID', '')).strip()
+            targname = str(header.get('TARGNAME', '')).strip().upper()
+            if program and targname:
+                keys = [f'{program}:{targname}']
         repair = None
         for key in keys:
             if key in _HST_PROGRAM_OVERRIDES:
