@@ -760,6 +760,91 @@ def test_hsp_occulted_star_targets(fields: dict[str, Any], expected: list[str]) 
         assert bodies[1]['ttype'] == '*'
 
 
+# Targets of further occultation, astrometry, and minor-planet programs, from their SPT
+# or FGS DMF headers: (header fields, expected bodies). Each fails without its override.
+_PROGRAM_TARGETS: list[tuple[dict[str, Any], list[str]]] = [
+    ({'FILENAME': 'v1630401t_shf.fits', 'TARG_ID': '4442_16', 'TARGNAME': 'TR32',
+      'TARDESCR': 'TAR TO BE OCCULTED BY TRITON. CLOSE APPROACH AT 10-OCT-92;',
+      'RA_TARG': 287.6093, 'DEC_TARG': -21.7362},
+     ['Triton', '2MASS J19102627-2144107']),
+    ({'FILENAME': 'v1630301t_shf.fits', 'TARG_ID': '4442_17', 'TARGNAME': 'TR32-OFFSET',
+      'TARDESCR': 'OFFSET TARGET FOR TR32;', 'RA_TARG': 287.631, 'DEC_TARG': -21.7401},
+     ['Triton']),
+    ({'FILENAME': 'v1630f01t_shf.fits', 'TARG_ID': '4442_23', 'TARGNAME': 'P19.04-OFFSET',
+      'TARDESCR': 'OFFSET TARGET FOR P19.04;', 'RA_TARG': 236.4823, 'DEC_TARG': -5.1466},
+     ['Pluto']),
+    ({'FILENAME': 'v1jy0101t_shf.fits', 'TARG_ID': '5079_17', 'TARGNAME': 'U111',
+      'TARDESCR': 'STAR OCCULTED BY URANUS.;', 'RA_TARG': 294.0789, 'DEC_TARG': -22.0484},
+     ['Uranus', '2MASS J19361883-2202544']),
+    ({'FILENAME': 'f2w30101m_dmf.fits', 'TARG_ID': '6258_1', 'TARGNAME': 'CH02',
+      'TARDESCR': 'STAR;', 'RA_TARG': 157.0336, 'DEC_TARG': 3.5099},
+     ['GSC 00249-00971', '2060 Chiron']),
+    ({'FILENAME': 'f2x20101m_dmf.fits', 'TARG_ID': '6272_1', 'TARGNAME': 'HD148898',
+      'TARDESCR': 'STAR;', 'RA_TARG': 248.0342, 'DEC_TARG': -21.4664},
+     ['Jupiter', 'HD 148898']),
+    ({'FILENAME': 'f2x20102m_dmf.fits', 'TARG_ID': '6272_2', 'TARGNAME': 'EIN1-REF',
+      'TARDESCR': 'STAR;', 'RA_TARG': 248.2179, 'DEC_TARG': -21.4975},
+     ['Jupiter']),
+    ({'FILENAME': 'f2fy0301m_dmf.fits', 'TARG_ID': '5641_16', 'TARGNAME': 'PAUL3',
+      'TARDESCR': 'CALIBRATION;ASTROMETRIC;', 'RA_TARG': 281.3016, 'DEC_TARG': -20.3723},
+     ['1626 Sadeya']),
+    ({'FILENAME': 'f2fy0302m_dmf.fits', 'TARG_ID': '5641_20', 'TARGNAME': 'MPREF1-REF',
+      'TARDESCR': 'CALIBRATION;ASTROMETRIC;', 'RA_TARG': 281.5049, 'DEC_TARG': -20.4272},
+     ['1626 Sadeya']),
+    ({'FILENAME': 'f2qa0601m_dmf.fits', 'TARG_ID': '6273_151', 'TARGNAME': 'PAUL51',
+      'TARDESCR': 'UNIDENTIFIED;OPTICAL EMITTER;', 'RA_TARG': 275.731,
+      'DEC_TARG': -29.4933},
+     ['770 Bali']),
+]
+
+
+@pytest.mark.parametrize(('fields', 'expected'), _PROGRAM_TARGETS,
+                         ids=[f[0]['TARGNAME'] for f in _PROGRAM_TARGETS])
+def test_program_override_targets(fields: dict[str, Any], expected: list[str]) -> None:
+    header = dict(fields, TAR_TYPE='POINT TARGET',
+                  PROPOSID=int(fields['TARG_ID'].partition('_')[0]))
+    bodies = identify_target_dicts([header])
+    assert [b['full_name'] for b in bodies] == expected
+
+
+def test_minor_planet_renamed_by_override() -> None:
+    # 4669's "EROS1" is 433 Eros, identified by name and checked against its position
+    header = {'FILENAME': 'f1my0101m_dmf.fits', 'TARG_ID': '4669_1', 'TARGNAME': 'EROS1',
+              'TAR_TYPE': 'POINT TARGET', 'TARDESCR': 'UNIDENTIFIED;', 'PROPOSID': 4669}
+    bodies = identify_target_dicts([header])
+    assert [b['full_name'] for b in bodies] == ['433 Eros']
+
+
+def test_standard_body_addition() -> None:
+    # An "addition" of the form "STD=<body>" adds a standard body: 12537 observed the
+    # transit of Venus in sunlight reflected by the Moon
+    header = {'FILENAME': 'obu511010_spt.fits', 'TARG_ID': '12537_2',
+              'TARGNAME': 'MOON-HIPPARCHUS-C', 'TAR_TYPE': 'MOVING TARGET',
+              'TARGCAT': 'SOLAR SYSTEM', 'TARDESCR': 'FEATURE; Moon Hipparchus-C crater',
+              'TARKEY1': 'FEATURE', 'TARKEY2': 'Moon Hipparchus-C crater',
+              'MT_LV1_1': 'STD=EARTH', 'MT_LV2_1': 'STD=MOON', 'PROPOSID': 12537}
+    bodies = identify_target_dicts([header])
+    assert [b['full_name'] for b in bodies] == ['Moon', 'Venus']
+
+
+def test_override_keyed_by_program_for_nonstandard_targ_id() -> None:
+    # The ACS parallel fields of 12537 have TARG_ID "ANY", which names no target of the
+    # program, so they are keyed by program and TARGNAME, "12537:ANY"
+    header = {'FILENAME': 'jbu511okq_spt.fits', 'TARG_ID': 'ANY', 'TARGNAME': 'ANY',
+              'TAR_TYPE': 'GENERIC TARGET', 'TARGCAT': 'UNIDENTIFIED',
+              'TARDESCR': 'UNIDENTIFIED;PARALLEL FIELD', 'TARKEY1': 'PARALLEL FIELD',
+              'PROPOSID': 12537}
+    bodies = identify_target_dicts([header])
+    assert [b['full_name'] for b in bodies] == ['Moon', 'Venus']
+    wfc3 = identify_target_dicts([_header('12537/ibu5110e1_spt.fits')])
+    assert [b['full_name'] for b in wfc3] == ['Moon', 'Venus']
+
+    # Without a program entry, such a field is still not planetary
+    with pytest.raises(NotPlanetaryError):
+        identify_target_dicts([dict(header, FILENAME='jzzz11okq_spt.fits',
+                                    PROPOSID=99999)])
+
+
 def test_override_keyed_by_program_and_targname() -> None:
     # An exposure with no TARG_ID is keyed by program and TARGNAME. The FOS "TALED"
     # exposure of 2569, RA/dec 0,0 and no description, sits within an acquisition of Pluto.
@@ -818,11 +903,12 @@ def test_shoemaker_levy_9_added_to_jupiter_impact_program() -> None:
 
 
 def test_no_target_sentinels() -> None:
-    # Anti-solar pointings, slew tests, and parallel fields have no identifiable target
+    # Anti-solar pointings and slew tests have no identifiable target. (Parallel fields
+    # have none either, except where an override names one; see
+    # test_override_keyed_by_program_for_nonstandard_targ_id.)
     for spec in ('1431/w0aqxp01t_shf.fits',     # ANTISUN (reject)
                  '3069/v0e10101t_shf.fits',     # ASLAG (reject)
-                 '8800/u69va201r_shm.fits',     # 8800_* (reject)
-                 '12537/ibu5110e1_spt.fits'):   # parallel field
+                 '8800/u69va201r_shm.fits'):    # 8800_* (reject)
         with pytest.raises(TargetIdentificationFailure):
             identify_target_dicts([_header(spec)])
 

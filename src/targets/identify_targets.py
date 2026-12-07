@@ -26,6 +26,7 @@ To use::
 
 import math
 import pathlib
+import re
 from datetime import datetime, timedelta
 from logging import Logger
 
@@ -47,6 +48,9 @@ from targets.target_xml_cache_support import _BASENAME_SPLITTER
 from targets.target_xml_support       import (_complete_target, _LID_PREFIX,
                                               get_target_xml_path)
 from targets.targettype               import TargetType
+
+# A TARG_ID that names a target of the program, e.g. "13936_1"
+_TARG_ID_REGEX = re.compile(r'\d+_\w+')
 
 _DISALLOWED_UC = {name.upper() for name in _DISALLOWED_MINOR_PLANET_NAMES}
 _MINOR_PLANET_TTYPES = set(TargetType.MCODES + TargetType.MINOR_PLANET)
@@ -411,9 +415,10 @@ def identify_target_dicts(
     for header in unique_headers:
         targ_id = str(header.get('TARG_ID', ''))
         keys = [targ_id, targ_id.partition('_')[0] + '_*']
-        # An exposure with no TARG_ID, such as an internal FOS exposure, is keyed by program
-        # and TARGNAME instead, e.g. "2569:TALED"
-        if not targ_id.strip():
+        # An exposure with no TARG_ID of the form "<program>_<n>", such as an internal FOS
+        # exposure (none) or an ACS parallel field ("ANY"), is keyed by program and
+        # TARGNAME instead, e.g. "2569:TALED"
+        if not _TARG_ID_REGEX.fullmatch(targ_id.strip()):
             program = str(header.get('PROPOSID', '')).strip()
             targname = str(header.get('TARGNAME', '')).strip().upper()
             if program and targname:
@@ -453,8 +458,8 @@ def identify_target_dicts(
     # Headers carrying an override are exempt, which is how _HST_PROGRAM_OVERRIDES
     # circumvents this. Headers with no TAR_TYPE cannot be judged and so neither reject nor
     # rescue; the synthetic headers built for an 'addition' below, which carry only
-    # FILENAME and TARGNAME, are the usual case and must not trip this on the recursive
-    # call.
+    # FILENAME and TARGNAME (or MT_LV1_1), are the usual case and must not trip this on the
+    # recursive call.
     judgeable = [h for h in unique_headers if 'TAR_TYPE' in h]
     if judgeable and not repaired_headers:
         if not any(h['TAR_TYPE'] == 'MOVING TARGET'
@@ -484,8 +489,11 @@ def identify_target_dicts(
             del header['dict']
 
         if 'addition' in header:
-            extra_headers.append({'FILENAME': header['FILENAME'],
-                                  'TARGNAME': header['addition']})
+            # "STD=<body>" adds a standard body, such as a planet, which is identified
+            # from MT_LV1_1 rather than by name
+            addition = header['addition']
+            field = 'MT_LV1_1' if addition.upper().startswith('STD=') else 'TARGNAME'
+            extra_headers.append({'FILENAME': header['FILENAME'], field: addition})
             del header['addition']
 
         done = done or header.get('done', False)

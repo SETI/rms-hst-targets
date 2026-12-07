@@ -128,7 +128,7 @@ distant to need tracking, so its visit is a `POINT TARGET` that nonetheless says
 
 A header with no `TAR_TYPE` cannot be judged and neither rejects nor rescues; the
 synthetic headers built for an `addition` override carry only `FILENAME` and
-`TARGNAME`, and identification recurses on them. Any `_HST_PROGRAM_OVERRIDES`
+`TARGNAME` (or `MT_LV1_1`, for an `addition` of a standard body), and identification recurses on them. Any `_HST_PROGRAM_OVERRIDES`
 entry exempts the visit, which is the intended escape hatch when the heuristic
 is wrong.
 

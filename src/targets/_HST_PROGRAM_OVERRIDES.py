@@ -6,8 +6,9 @@
 The key is the TARG_ID (e.g., "13936_1") for which information is to be added.
 Alternatively, you can replace the trailing digit by an asterisk (e.g., "13936_*", in
 which case the information is added to every observation of the program.
-An exposure whose TARG_ID is empty, such as an internal FOS exposure, is keyed instead by
-its program and TARGNAME, joined by a colon (e.g., "2569:TALED").
+An exposure whose TARG_ID is empty or not of the form "<program>_<n>", such as an internal
+FOS exposure or an ACS parallel field (TARG_ID "ANY"), is keyed instead by its program and
+TARGNAME, joined by a colon (e.g., "2569:TALED").
 
 The returned value is a dictionary, in which values given here update the values in the
 original SPT header.
@@ -20,7 +21,8 @@ Several special new, lower-case keys are also supported:
 * `"addition"`: The value is given as a single string that will be used in the target
   identification procedure to identify an additional target. For example, the value
   `"D/1993 F2 (Shoemaker-Levy 9)"` is used below to add SL9 as an additional target to the
-  observations of its impact into Jupiter.
+  observations of its impact into Jupiter. A value of the form `"STD=<body>"` adds a
+  standard body, such as `"STD=VENUS"`, which is identified as `MT_LV1_1` would name it.
 * `"done"`: If defined and True, the existing header will not be processed further.
 * `"reject"`: If defined and True, this target will be rejected by the pipeline. Use this
   for observations that are not planetary.
@@ -109,6 +111,18 @@ _N63_DICT = {
                     '19 hours 13 minutes 19.9025589 seconds',
                     'Declination, ICRS coord, ep=J2000: '
                     '-21 degrees 40 minutes 37.178521 seconds']
+}
+
+# U111, occulted by Uranus on 1993 Apr 14 (programs 4257 and 5079)
+_U111_DICT = {
+    'ttype'      : TT.STAR,
+    'full_name'  : '2MASS J19361883-2202544',
+    'aliases'    : ['Gaia DR3 6771955749711650304'],
+    'description': ['Based on the Gaia DR3 catalog',
+                    'Right Ascension, ICRS coord, ep=J2000: '
+                    '19 hours 36 minutes 18.8190995 seconds',
+                    'Declination, ICRS coord, ep=J2000: '
+                    '-22 degrees 02 minutes 54.695121 seconds']
 }
 
 _HST_PROGRAM_OVERRIDES = {
@@ -262,14 +276,7 @@ _HST_PROGRAM_OVERRIDES = {
     '4257_14' : {'MT_LV1_1': 'STD=MARS'},
     '4257_22' : {'MT_LV1_1': 'STD=MARS'},
     '4257_17' : {'MT_LV1_1': 'STD=URANUS',              # HSP Uranus occ (U111)
-                 'dict': {'ttype'      : TT.STAR,
-                          'full_name'  : '2MASS J19361883-2202544',
-                          'aliases'    : ['Gaia DR3 6771955749711650304'],
-                          'description': ['Based on the Gaia DR3 catalog',
-                                          'Right Ascension, ICRS coord, ep=J2000: '
-                                          '19 hours 36 minutes 18.8190995 seconds',
-                                          'Declination, ICRS coord, ep=J2000: '
-                                          '-22 degrees 02 minutes 54.695121 seconds']}},
+                 'dict': _U111_DICT},
     '4257_18' : {'MT_LV1_1': 'STD=URANUS'},
 
     # Triton occultations (FGS). STD=TRITON applies to every visit via '7489_*'; each
@@ -352,6 +359,84 @@ _HST_PROGRAM_OVERRIDES = {
     '4076_12' : {'MT_LV1_1': 'STD=NEPTUNE'},                        # N61-OFFSET
     '4198_13' : {'MT_LV1_1': 'STD=NEPTUNE', 'dict': _N63_DICT},     # N63
     '4198_14' : {'MT_LV1_1': 'STD=NEPTUNE'},                        # N63-OFFSET
+
+    # HSP occultations of 4442 (Bless, "Opportunity Occultations by Small Bodies"): TR32
+    # by Triton (1992 Oct 10) and P19.04 by Pluto (1993 Feb 1). As for the occultations
+    # above, the star's own target records the body and the star, and the offset target
+    # used to acquire it the body only. P19.04 is not in SIMBAD; it is the only Gaia DR3
+    # source within 14" of the header position (1.9" away).
+    '4442_16' : {'MT_LV1_1': 'STD=TRITON',              # TR32 ("TAR TO BE OCCULTED...")
+                 'dict': {'ttype'      : TT.STAR,
+                          'full_name'  : '2MASS J19102627-2144107',
+                          'aliases'    : ['Triton 32', 'TIC 188183770',
+                                          'Gaia DR3 4081219662889233536',
+                                          'Gaia DR2 4081219662889233536'],
+                          'description': ['Based on the SIMBAD Astronomical Database',
+                                          'Right Ascension, ICRS coord, ep=J2000: '
+                                          '19 hours 10 minutes 26.2651323384 seconds',
+                                          'Declination, ICRS coord, ep=J2000: '
+                                          '-21 degrees 44 minutes 10.722482016 seconds']}},
+    '4442_17' : {'MT_LV1_1': 'STD=TRITON'},             # TR32-OFFSET
+    '4442_22' : {'dict': {'ttype'      : TT.STAR,       # P19.04; Pluto from TARDESCR
+                          'full_name'  : '2MASS J15460040-0508190',
+                          'aliases'    : ['Gaia DR3 4397740919891856512'],
+                          'description': ['Based on the Gaia DR3 catalog',
+                                          'Right Ascension, ICRS coord, ep=J2000: '
+                                          '15 hours 46 minutes 00.3783883 seconds',
+                                          'Declination, ICRS coord, ep=J2000: '
+                                          '-05 degrees 08 minutes 19.105582 seconds']}},
+    '4442_23' : {'MT_LV1_1': 'STD=PLUTO'},              # P19.04-OFFSET
+
+    '5079_17' : {'MT_LV1_1': 'STD=URANUS',              # HSP photometry of U111, the
+                 'dict': _U111_DICT},                   # star Uranus occulted
+
+    # FGS observations of an occultation star: 6258 (Bless & Bosh), "Is the Chiron
+    # Occultation Star, Ch02, a Double?", after Chiron's 1993 Nov 7 occultation of it
+    '6258_1'  : {'addition': '2060 CHIRON',
+                 'done': True,
+                 'dict': {'ttype'      : TT.STAR,
+                          'full_name'  : 'GSC 00249-00971',
+                          'aliases'    : ['Chiron 2', '2MASS J10280803+0330357',
+                                          'TIC 277876636',
+                                          'Gaia DR3 3857105138339061248',
+                                          'Gaia DR2 3857105138339061248'],
+                          'description': ['Based on the SIMBAD Astronomical Database',
+                                          'Right Ascension, ICRS coord, ep=J2000: '
+                                          '10 hours 28 minutes 08.0367559272 seconds',
+                                          'Declination, ICRS coord, ep=J2000: '
+                                          '+03 degrees 30 minutes 35.773955064 seconds']}},
+
+    # FGS measurement of the gravitational deflection by Jupiter of the light of HD 148898
+    # (omega Oph), program 6272 (Jefferys & Whipple). The star records Jupiter and the
+    # star; its reference stars, EIN1-REF and EIN2-REF, Jupiter only.
+    '6272_*'  : {'MT_LV1_1': 'STD=JUPITER'},
+    '6272_1'  : {'dict': {'ttype'      : TT.STAR,
+                          'full_name'  : 'HD 148898',
+                          'aliases'    : ['omega Oph', 'HR 6153', 'HIP 80975',
+                                          'SAO 184450', 'BD-21 4381', 'TYC 6228-1489-1',
+                                          'GSC 06228-01489', 'TIC 13318586',
+                                          'Gaia DR3 6052319827355147264'],
+                          'description': ['Based on the SIMBAD Astronomical Database',
+                                          'Right Ascension, ICRS coord, ep=J2000: '
+                                          '16 hours 32 minutes 08.2003815598 seconds',
+                                          'Declination, ICRS coord, ep=J2000: '
+                                          '-21 degrees 27 minutes 59.052127058 seconds']}},
+
+    # FGS observations of minor planets as fixed targets. 4669 (Whipple) searched for
+    # companions of near-Earth asteroids; its "EROS1" is 433 Eros. The FGS plate-scale
+    # programs of Jefferys & Hemenway, "Observations of Minor Planets at Crossing Points",
+    # observed a minor planet ("PAUL<n>", named for Hemenway) at successive positions
+    # among astrometric reference stars ("MPREF<n>-REF"); every target records the minor
+    # planet the Phase II file names: ASTEROID 1626 in 5641, ASTEROID 770 in 6273.
+    '4669_1'  : {'TARGNAME': '433 EROS'},               # was "EROS1"
+    '5641_*'  : {'addition': '1626 SADEYA', 'done': True},
+    '6273_*'  : {'addition': '770 BALI', 'done': True},
+
+    # Program 12537 (Ehrenreich), "Venus observed as an extrasolar planet": sunlight
+    # reflected by the Moon during the 2012 transit of Venus. Every target records Venus
+    # too; the ACS parallel fields (TARG_ID and TARGNAME "ANY") record the Moon and Venus.
+    '12537_*'  : {'addition': 'STD=VENUS'},
+    '12537:ANY': {'MT_LV1_1': 'STD=MOON', 'addition': 'STD=VENUS'},
 
     # Co-observed small body named only in free text. Target 13936_1 is "Mars during the
     # Comet Siding Spring encounter" (STD=MARS); the comet C/2013 A1 (Siding Spring) is
