@@ -89,6 +89,15 @@ def test_satellite_from_tardescr_alone() -> None:
     assert bodies[0]['name'] == 'Io'
 
 
+@pytest.mark.parametrize('basename', ['z0y20201t_shf.fits', 'z0y20204t_shf.fits',
+                                      'z0y20207t_shf.fits'])
+def test_std_after_caret_placeholder(basename: str) -> None:
+    # Program 1285: MT_LV1_1 "^", MT_LV2_1 "STD = GANYMEDE". Only z0y20201t has TARDESCR,
+    # so the others, identified on their own, must find the STD in MT_LV2_1
+    bodies = identify_target_dicts([_header('1285/' + basename)])
+    assert [b['name'] for b in bodies] == ['Ganymede']
+
+
 def test_offset_pointing() -> None:
     # TARGNAME "...-BACKGROUND" with TARKEY "OFFSET JUPITER": only Jupiter is relevant
     bodies = identify_target_dicts([_header('1080/y0zz0301t_shf.fits')])

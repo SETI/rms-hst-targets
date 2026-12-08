@@ -28,10 +28,14 @@ def _identify_standard_names(header, *, logger=None):
         tuple[list[str], list[str]]: The body names identified and the unused strings.
     """
 
-    # Find the last STD value
+    # Find the last STD value. A "^" is an empty placeholder (e.g., MT_LV1_1 of program
+    # 1285, whose MT_LV2_1 is "STD = GANYMEDE"), so it is passed over, not taken as the
+    # end of the STD fields.
     stdval = ''
     for key in ('MT_LV1_1', 'MT_LV2_1'):
         if key in header:
+            if header[key].strip() == '^':
+                continue
             match = _STD_REGEX.match(header[key])
             if match:
                 stdval = match.group(1).upper()
