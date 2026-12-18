@@ -119644,6 +119644,22 @@ SPT_TESTS = {
             "PROPOSID": 15003,
         },
     ],
+    "fdtj01": [
+        {
+            "FILENAME": "fdtj0101m_cvt.dmh",
+            "PSTRTIME": "2018.216:01:26:06",
+            "PSTPTIME": "2018.216:02:00:49",
+            "TARG_ID": "15598_1",
+            "TAR_TYPE": "POINT TARGET",
+            "TARDESCR": "STAR;UNDESIGNATED",
+            "TARGCAT": "STAR",
+            "TARKEY1": "UNDESIGNATED",
+            "TARGNAME": "STAR20180804",
+            "RA_TARG": 286.0894941667,
+            "DEC_TARG": -20.59348611111,
+            "PROPOSID": 15598,
+        },
+    ],
     "odqc01": [
         {
             "FILENAME": "odqc01010_spt.fits",

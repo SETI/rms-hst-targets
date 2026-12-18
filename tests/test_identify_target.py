@@ -677,6 +677,10 @@ def test_occultation_adds_occulted_star() -> None:
     assert '486958 Arrokoth' in arrokoth
     assert '2MASS J19000829-2039378' in arrokoth
 
+    arrokoth = _names('fdtj01')        # 15598: Arrokoth's 2018 Aug 4 occultation
+    assert '486958 Arrokoth' in arrokoth
+    assert '2MASS J19042146-2035362' in arrokoth
+
 
 # The targets of program 1081, the HSP occultation of GSC 6323-01396 by Saturn's rings,
 # from their SPT headers: (header fields, expected bodies). None names a solar system

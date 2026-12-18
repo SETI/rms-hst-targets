@@ -6402,6 +6402,7 @@
 'idh004p8q_spt.fits' --- (['Jupiter'], '')
 'idfe01jsq_spt.fits' --- (['C/2017 K2'], 'CCC')
 'fdfm0101m_dmf.fits' --- (['K III-I', 'STAR20170717'], '')
+'fdtj0101m_cvt.dmh' --- (['UNDESIGNATED', 'STAR20180804'], '')
 'odqc01010_spt.fits' --- (['Europa'], 'S')
 'odqc02010_spt.fits' --- (['Europa'], 'S')
 'odqc03010_spt.fits' --- (['Europa', '0', 'EUROPA-SUBJUP'], 'S')

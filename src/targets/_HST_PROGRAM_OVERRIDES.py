@@ -341,6 +341,17 @@ _HST_PROGRAM_OVERRIDES = {
                                           'Declination, ICRS coord, ep=J2000: '
                                           '-20 degrees 39 minutes 37.975240 seconds']}},
 
+    '15598_*' : {'TARKEY1' : 'KBO',                     # FGS 2014 MU69 (Arrokoth) occ
+                 'TARGNAME': '2014MU69',                # "Probing the Hill Sphere of
+                 'dict': {'ttype'      : TT.STAR,       # 2014 MU69"; STAR20180804
+                          'full_name'  : '2MASS J19042146-2035362',
+                          'aliases'    : ['Gaia DR3 4082342058110504064'],
+                          'description': ['Based on the Gaia DR3 catalog',
+                                          'Right Ascension, ICRS coord, ep=J2000: '
+                                          '19 hours 04 minutes 21.4769937 seconds',
+                                          'Declination, ICRS coord, ep=J2000: '
+                                          '-20 degrees 35 minutes 36.515490 seconds']}},
+
     # HSP stellar occultations in which neither the occulted star nor the offset pointing
     # used to acquire it names the occulting body (TARDESCR "STAR;K III-I;", "STAR TO BE
     # OCCULTED BY TRITON...", "OFFSET TARGET FOR N63;"). As in 4257, the star's own target
