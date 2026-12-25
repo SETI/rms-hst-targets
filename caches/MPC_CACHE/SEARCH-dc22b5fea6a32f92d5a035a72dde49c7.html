@@ -1,0 +1,3468 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IAU Minor Planet Center</title>
+    <link rel="stylesheet" type="text/css" href="/stylesheets/mpc.css">
+
+  <!-- This stylesheet is used only to provide the color directive for the "STATUS" navbar item. -->
+  <link rel="stylesheet" type="text/css" href="/stylesheets/mpc-status-menu.css">
+
+  <link rel="stylesheet" type="text/css" href="/stylesheets/table-sorter.css">
+  <meta http-equiv="content-type" content="text/html;charset=UTF-8">
+
+  <link media="all" rel="stylesheet" href="/css/all.css">
+
+  <link rel="icon" type="image/png" href="/iau/figs/MPClogo16.png">
+  <meta name="description" content="We are the official body that deals with
+      astrometric observations and orbits of minor planets (asteroids) and comets.">
+
+  <meta name="keywords" content="astrometry, observations, orbits,
+      minor planets, asteroids, comets, near earth objects, 
+      potentially hazardous asteroids">
+
+  <script type="text/javascript" src="/js/jquery-latest.js"></script>
+<!--  <script type="text/javascript" src="/js/jquery.main.js"></script> -->
+<!--  <script type="text/javascript" src="/js/jquery.metadata.js"></script> -->
+  <script type="text/javascript" src="/js/jquery.tablesorter.js"></script>
+  <script type="text/javascript" src="/js/webtrends.js"></script>
+  <script type="text/javascript" src="/js/track_pdfs.js"></script>
+  <link href='https://fonts.googleapis.com/css?family=Arvo:400,700,400italic,700italic|PT+Sans:400,700,400italic,700italic|PT+Sans+Narrow:400,700' rel='stylesheet' type='text/css'>
+
+</head>
+  <body>
+  <!-- wrapper -->
+  <div id="wrapper">
+    <div class="w1">
+      <!-- header -->
+      <header id="header">
+        <div class="holder">
+          <!-- logo -->
+          <h1 class="logo"><a href="/">The International Astronomical Union Minor Planet Center</a></h1>
+          <div class="area">
+            <!-- Top-right navbar -->
+            <nav class="top-nav">
+              <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+		            <li><a href="/mpcops/contact/">Contact</a></li>
+                <li><a href="https://mpc-service.atlassian.net/servicedesk/customer/portals">Helpdesk</a></li>
+              </ul>
+            </nav>
+            <!-- website search form -->
+            <div class="form-holder">
+              <form class="search-form" method="get" action="https://www.google.com/search">
+                <fieldset>
+                  <input type="hidden" name="sitesearch" value="minorplanetcenter.net">
+                  <input type="text" onfocus="if(this.value==this.defaultValue)this.value='';" onblur="if(this.value=='')this.value=this.defaultValue;" id="search" name="q" value="Search MPC">
+                </fieldset>
+              </form>
+            </div>
+          </div>
+        </div>
+        <nav class="nav-holder">
+          <!-- main navigation -->
+          <ul id="nav">
+            <li>
+              <a href="/iau/mpc.html"><span>OBSERVERS</span></a>
+              <ul>
+                <li><a href="/iau/MPEph/MPEph.html">Ephemeris Service</a></li>
+                <li><a href="/cgi-bin/checkmp.cgi">MPChecker</a></li>
+
+                <li><a href="javascript:void(0)" class="nested">MPECs</a>
+                  <ul>
+                    <li><a href="/mpec/RecentMPECs.html">Recent</a></li>
+                    <li><a href="/mpcops/mpecs/">Search</a></li>
+                    <li><a href="/mpcops/signup/mpecs/">Subscription Service</a></li>
+                  </ul>
+                </li>
+
+                <li><a href="/iau/NEO/toconfirm_tabular.html">NEO Confirmation</a></li>
+                <li><a href="/iau/NEO/pccp_tabular.html">Possible Comet Confirmation</a></li>
+                <li><a href="/mpcops/submissions/cometary/">Report Cometary Activity</a></li>
+                <li><a href="/db_search">Orbits/Observations Database</a></li>				
+                <li><a href="https://data.minorplanetcenter.net/explorer">MPC Explorer</a></li>
+
+                <li><a href="/iau/Ephemerides/EphemOrbEls.html" class="nested">Orbital Elements</a>
+                  <ul>
+                    <li><a href="/iau/MPCORB.html">MPCORB</a></li>
+                    <li><a href="/iau/ECS/MPCAT/MPCAT.html">MPCAT</a></li>
+                    <li><a href="/iau/ECS/MPCUPDATE/MPCUPDATE.html">MPCUPDATE</a></li>
+                    <li><a href="/iau/Ephemerides/SoftwareEls.html">Orbital Elements for Software</a></li>
+                  </ul>                
+                </li>
+
+                <li><a href="javascript:void(0)" class="nested">Publications</a>
+                  <ul>
+                    <li><a href="/iau/services/MPCServices.html">Publications Overview</a></li>
+                    <li><a href="/iau/ECS/MPCArchive/MPCArchive_TBL.html">Publications Archive</a></li>
+                  </ul>
+                </li>
+
+                <li><a href="/iau/NEO/TheNEOPage.html" class="nested">NEO Services</a>
+                  <ul>
+                    <li><a href="/iau/NEO/toconfirm_tabular.html">Confirmation</a></li>
+                    <li><a href="/iau/NEO/PossNEO.html">Ratings</a></li>
+                    <li><a href="/cgi-bin/neaobs.cgi">Observation Planning Aid</a></li>
+                    <li><a href="/neocp_followup_report/">NEOCP Followup Report Form</a></li>
+                    <li><a href="/neocp_followup_reports/">NEOCP Followup Reports</a></li>
+                    <li><a href="/neocp_obs">NEOCP Recent Observations</a></li>
+                    <li><a href="/mpcops/neocp/neocp_plots/">NEOCP Plots</a></li>
+                    <li><a href="/cgi-bin/cgipy/neocp_info/">Current NEOCP Objects</a></li>
+                    <li><a href="/mpcops/neocp/neocp_prev_des/">Previous NEOCP Objects</a></li>
+                    <li><a href="/iau/recovery/recovery.html">NEO Recovery</a></li>
+                  </ul>
+                </li>
+
+                <li><a href="javascript:void(0)" class="nested">Observations</a>
+                  <ul>
+                    <li><a href="/wamo/wamo.html">WAMO</a></li>
+                  </ul>
+                </li>
+
+                <li><a href="/mpcops/orbits/" class="nested">Orbits</a>
+                  <ul>
+                    <li><a href="https://data.minorplanetcenter.net/comparison/index.html">Orbit Comparison Tool</a></li>
+                    <li><a href="/mpcops/orbits/no-orbits-astrometry/">Request for archival astrometry</a></li>
+                  </ul>
+                </li>
+
+                <li><a href="/iau/services/WebCSAccess.html" class="nested">Other Observer Services</a>
+                  <ul>
+                    <li><a href="/whatsup">Observing Target List</a></li>
+                    <li><a href="/iau/lists/Customize.html">Observing List Customizer</a></li>
+                    <li><a href="/iau/NatSats/NaturalSatellites.html">Natural Satellite Ephemerides</a></li>
+                    <li><a href="/iau/MPEph/NewObjEphems.html">New Object Ephemerides</a></li>
+                    <li><a href="/iau/delays/neocp_delay.html">Processing Times</a></li>
+                    <li><a href="/pointings">Submitting Pointing Information</a></li>
+                    <li><a href="/mpcops/pointings/sky_coverage/">Search the Pointing Database</a></li>
+                  </ul>
+                </li>
+		
+                <li><a href="javascript:void(0)" class="nested">Identifications</a>
+                  <ul>
+                    <li><a href="/mpcops/documentation/identifications/">Documentation</a></li>
+                    <li><a href="/mpcops/documentation/identifications/submission-format/">Submission Format</a></li>
+                    <li><a href="/mpcops/submissions/identifications/">Submit</a></li>
+                  </ul>
+                </li>
+
+                <li><a href="/iau/ECS/MPCAT-OBS/MPCAT-OBS.html">Observation Archive</a></li>
+                <li><a href="/iau/SkyCoverage.html">Sky Coverage</a></li>
+                <li><a href="/iau/MPC_Documentation.html" class="nested">Documentation</a>
+                  <ul>
+                    <li><a href="/iau/info/TechInfo.html">MPC Submission Info</a></li>
+                    <li><a href="https://docs.minorplanetcenter.net/mpc-ops-docs/astrometry/getting-started/">Astrometry Guide</a></li>
+                    <li><a href="/mpcops/documentation/artificial-satellites/">Artificial Satellites</a></li>
+                    <li><a href="/submit_action_code">Submit Action Code</a></li>		    
+                    <li><a href="/mpcops/documentation/">Other</a></li>		    
+                    <!-- <li><a href="/iau/WhatsNew.html">What's New</a></li> -->
+                  </ul>                
+                </li>
+                <li><a href="/iau/lists/Lists.html" class="nested">Lists and Plots</a>
+                  <ul>
+                    <li><a href="/iau/lists/MPLists.html">Minor Planets</a></li>
+                      <!--<ul>
+                        <li><a href="/iau/lists/t_atens.html">Atens</a></li>
+                        <li><a href="/iau/lists/t_apollos.html">Apollos</a></li>
+                        <li><a href="/iau/lists/t_amors.html">Amors</a></li>
+                        <li><a href="/iau/lists/t_centaurs.html">Centaurs and Scattered Disk Objects</a></li>
+                        <li><a href="/iau/lists/t_tnos.html">Transneptunian Objects</a></li>
+                        <li><a href="/iau/lists/t_others.html">Other Unusual Objects</a></li>
+                        <li><a href="/iau/lists/t_dangerous.html">Potentially Hazardous Asteroids</a></li>
+                      </ul>-->
+                    <li><a href="/iau/lists/CometLists.html">Comets</a></li>
+                      <!--<ul>
+                        <li><a href="/iau/lists/LastCometObs.html">Date of Last Observation</a></li>
+                        <li><a href="/iau/lists/LastYear.html">Designations from the Past Year</a></li>
+                        <li><a href="http://www.icq.eps.harvard.edu/CometMags.html">Comet Magnitude Estimates</a></li>
+                        <li><a href="/iau/lists/ClosestComets.html">Closest Approaches</a></li>
+                        <li><a href="/iau/lists/PeriodicCodes.html">Periodic Comets</a></li>
+                      </ul>-->
+                    <li><a href="/iau/lists/ObsCodesF.html">Observatory Codes</a></li>		    
+                    <li><a href="/iau/Animations/Animations.html">Animations</a></li>
+                  </ul>                
+                </li>
+                <li><a href="javascript:void(0)" class="nested">Summaries</a>
+                  <ul>
+                    <li><a href="https://data.minorplanetcenter.net/summary">(Alpha) MPC Summary</a></li>
+                    <li><a href='/mpc/summary'>Latest Published Data</a></li>
+                    <li><a href='/iau/lists/YearlyBreakdown.html'>Summary of PHA and NEA Discoveries</a></li>
+                  </ul>
+                <li><a href='/deprecated-pages.html'>Deprecated Webpages</a></li>
+              </ul>
+            </li>
+            <li><a href="/data"><span>DATA</span></a></li>
+	    
+            <li><a href="https://buttondown.com/MPC_newsletter"><span>NEWSLETTER</span></a></li>
+
+	        <!-- /var/www/html/mpc/public/stylesheets/mpc-status-menu.css has a color directive. -->
+	        <!-- It's meant to provide real-time, operational styling for this item. -->
+            <li><a href="/mpcops/mpcstatus/"><span class="mpc-status-menu">STATUS</span></a></li>
+
+            <li><a href="/mpcops/documentation/"><span>DOCUMENTATION</span></a>
+
+            <li><a href="/"><span>EXTERNAL</span></a>
+              <ul id="external">
+                <li><a href="https://mpcmug.astro.umd.edu/" target="_blank">MPC User Group (MUG)</a></li>
+                <li><a href="http://iawn.net/" target="_blank">IAWN</a></li>
+                <li><a href="https://sbnmpc.astro.umd.edu/" target="_blank">SBN Annex</a></li>
+                <li><a href="https://www.wgsbn-iau.org/" target="_blank">WGSBN</a></li>
+                <li><a href='http://alcdef.org'>Light Curve Database</a></li>
+              </ul>
+	          </li>
+          </ul>
+        </nav>
+      </header>
+
+      <script type="text/javascript">
+        // After the page loads, we style each top-level menu bar item based on the word length.
+        document.addEventListener('DOMContentLoaded', function () {
+        const listItems = document.querySelectorAll('#nav li ');
+        function getDirectTextContent(element) {
+          /*
+          Get the menu bar item's text with leading- and trailing-whitespace removed.
+
+          The forEach accounts for multiple child nodes of the li (list item).
+          */
+          let directTextContent = '';
+          element.childNodes.forEach(node => {
+            if (node.textContent.trim().includes('OBSERVERS') || node.textContent.trim().includes('DATA') || node.textContent.trim().includes('NEWSLETTER') || node.textContent.trim().includes('STATUS') || node.textContent.trim().includes('DOCUMENTATION') || node.textContent.trim().includes('EXTERNAL')){
+                directTextContent += node.textContent.trim();
+            }
+          });
+          return directTextContent;
+        }
+
+        listItems.forEach(function (li) {
+          const directText = getDirectTextContent(li);
+          const textLength = directText.length;
+
+          // Apply class based on length
+          // This is used to style each menu item based on the word length.
+          if (textLength <= 5) {
+            li.classList.add('short-word');
+          } else if (textLength <= 10) {
+            li.classList.add('medium-word');
+          } else {
+            li.classList.add('long-word');
+          }
+        });
+        });
+      </script>
+
+      <!-- main -->
+      <div id="main">
+
+  <h3>224 objects match search criteria. </h3>
+  <br/>
+  <table class="tablesorter">
+   <thead>
+    <tr>
+      <th>object</th>
+      <th style="width:40px">ω<br>(°)</th>
+      <th style="width:40px"><strong>☊</strong><br>(°)</th>
+      <th style="width:40px"><strong>i</strong><br>(°)</th>
+      <th style="width:30px"><strong>e</strong><br>&nbsp;</th>
+      <th style="width:50px"><strong>q</strong><br>(AU)</th>
+      <th style="width:50px"><strong>a</strong><br>(AU)</th>
+      <th style="width:40px"><strong>M</strong><br>(°)</th>
+      <th style="width:60px"><strong>n</strong><br>(°/day)</th>
+      <th style="width:50px"><strong>Q</strong><br>(AU)</th>
+      <th style="width:50px"><strong>P</strong><br>(yrs)</th>
+      <th style="width:55px"><strong>H</strong><br>(mag)</th>
+    </tr>
+   </thead>
+
+   <tbody>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2016+GD394">2016 GD394</a></td>
+       <td class="rj">40.3</td>
+       <td class="rj">9.5</td>
+       <td class="rj">10.6</td>
+       <td class="rj">0.11</td>
+       <td class="rj">30.66</td>
+       <td class="rj">34.32</td>
+       <td class="rj">141.1</td>
+       <td class="rj">0.005</td>
+       <td class="rj">37.98</td>
+       <td class="rj">201</td>
+       <td class="rj">10.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+TE282">2004 TE282</a></td>
+       <td class="rj">78.1</td>
+       <td class="rj">45.7</td>
+       <td class="rj">20.6</td>
+       <td class="rj">0.16</td>
+       <td class="rj">29.09</td>
+       <td class="rj">34.68</td>
+       <td class="rj">339.2</td>
+       <td class="rj">0.005</td>
+       <td class="rj">40.27</td>
+       <td class="rj">204</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2002+XJ91">2002 XJ91</a></td>
+       <td class="rj">355.2</td>
+       <td class="rj">36.7</td>
+       <td class="rj">8.7</td>
+       <td class="rj">0.10</td>
+       <td class="rj">31.22</td>
+       <td class="rj">34.76</td>
+       <td class="rj">63.2</td>
+       <td class="rj">0.005</td>
+       <td class="rj">38.31</td>
+       <td class="rj">205</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+PK99">2019 PK99</a></td>
+       <td class="rj">109.8</td>
+       <td class="rj">46.4</td>
+       <td class="rj">11.0</td>
+       <td class="rj">0.11</td>
+       <td class="rj">31.54</td>
+       <td class="rj">35.26</td>
+       <td class="rj">137.5</td>
+       <td class="rj">0.005</td>
+       <td class="rj">38.97</td>
+       <td class="rj">209</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2000+GL147">2000 GL147</a></td>
+       <td class="rj">298.2</td>
+       <td class="rj">25.5</td>
+       <td class="rj">13.8</td>
+       <td class="rj">0.10</td>
+       <td class="rj">32.15</td>
+       <td class="rj">35.77</td>
+       <td class="rj">289.4</td>
+       <td class="rj">0.005</td>
+       <td class="rj">39.39</td>
+       <td class="rj">214</td>
+       <td class="rj">7.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1999+JK132">1999 JK132</a></td>
+       <td class="rj">355.1</td>
+       <td class="rj">32.7</td>
+       <td class="rj">17.0</td>
+       <td class="rj">0.10</td>
+       <td class="rj">32.19</td>
+       <td class="rj">35.78</td>
+       <td class="rj">229.0</td>
+       <td class="rj">0.005</td>
+       <td class="rj">39.37</td>
+       <td class="rj">214</td>
+       <td class="rj">8.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+GX196">2019 GX196</a></td>
+       <td class="rj">254.5</td>
+       <td class="rj">41.8</td>
+       <td class="rj">6.3</td>
+       <td class="rj">0.12</td>
+       <td class="rj">31.63</td>
+       <td class="rj">36.04</td>
+       <td class="rj">270.5</td>
+       <td class="rj">0.005</td>
+       <td class="rj">40.46</td>
+       <td class="rj">216</td>
+       <td class="rj">9.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+VL167">2015 VL167</a></td>
+       <td class="rj">14.6</td>
+       <td class="rj">49.8</td>
+       <td class="rj">10.6</td>
+       <td class="rj">0.14</td>
+       <td class="rj">31.15</td>
+       <td class="rj">36.30</td>
+       <td class="rj">353.6</td>
+       <td class="rj">0.005</td>
+       <td class="rj">41.46</td>
+       <td class="rj">219</td>
+       <td class="rj">9.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+VN43">2014 VN43</a></td>
+       <td class="rj">201.5</td>
+       <td class="rj">23.3</td>
+       <td class="rj">14.8</td>
+       <td class="rj">0.13</td>
+       <td class="rj">31.65</td>
+       <td class="rj">36.39</td>
+       <td class="rj">143.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">41.13</td>
+       <td class="rj">220</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+UX228">2014 UX228</a></td>
+       <td class="rj">255.2</td>
+       <td class="rj">22.5</td>
+       <td class="rj">20.6</td>
+       <td class="rj">0.16</td>
+       <td class="rj">30.57</td>
+       <td class="rj">36.51</td>
+       <td class="rj">112.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">42.45</td>
+       <td class="rj">221</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+ED141">2026 ED141</a></td>
+       <td class="rj">114.1</td>
+       <td class="rj">31.8</td>
+       <td class="rj">9.4</td>
+       <td class="rj">0.15</td>
+       <td class="rj">30.97</td>
+       <td class="rj">36.57</td>
+       <td class="rj">35.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">42.17</td>
+       <td class="rj">221</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TM187">2013 TM187</a></td>
+       <td class="rj">305.7</td>
+       <td class="rj">52.3</td>
+       <td class="rj">12.0</td>
+       <td class="rj">0.14</td>
+       <td class="rj">31.35</td>
+       <td class="rj">36.62</td>
+       <td class="rj">32.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">41.90</td>
+       <td class="rj">222</td>
+       <td class="rj">8.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UZ412">2011 UZ412</a></td>
+       <td class="rj">27.6</td>
+       <td class="rj">9.7</td>
+       <td class="rj">6.8</td>
+       <td class="rj">0.14</td>
+       <td class="rj">31.58</td>
+       <td class="rj">36.65</td>
+       <td class="rj">13.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">41.71</td>
+       <td class="rj">222</td>
+       <td class="rj">9.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2003+QP91">2003 QP91</a></td>
+       <td class="rj">199.4</td>
+       <td class="rj">26.6</td>
+       <td class="rj">6.5</td>
+       <td class="rj">0.10</td>
+       <td class="rj">33.21</td>
+       <td class="rj">36.72</td>
+       <td class="rj">146.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">40.23</td>
+       <td class="rj">223</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+TJ115">2014 TJ115</a></td>
+       <td class="rj">322.6</td>
+       <td class="rj">49.3</td>
+       <td class="rj">20.2</td>
+       <td class="rj">0.06</td>
+       <td class="rj">34.69</td>
+       <td class="rj">36.76</td>
+       <td class="rj">23.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">38.82</td>
+       <td class="rj">223</td>
+       <td class="rj">8.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+UQ17">2013 UQ17</a></td>
+       <td class="rj">277.6</td>
+       <td class="rj">20.8</td>
+       <td class="rj">11.4</td>
+       <td class="rj">0.09</td>
+       <td class="rj">33.51</td>
+       <td class="rj">36.81</td>
+       <td class="rj">85.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">40.11</td>
+       <td class="rj">223</td>
+       <td class="rj">8.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NX557">2025 NX557</a></td>
+       <td class="rj">109.1</td>
+       <td class="rj">26.1</td>
+       <td class="rj">6.7</td>
+       <td class="rj">0.09</td>
+       <td class="rj">33.67</td>
+       <td class="rj">36.86</td>
+       <td class="rj">171.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">40.05</td>
+       <td class="rj">224</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+TX357">2004 TX357</a></td>
+       <td class="rj">36.8</td>
+       <td class="rj">36.3</td>
+       <td class="rj">16.3</td>
+       <td class="rj">0.22</td>
+       <td class="rj">28.89</td>
+       <td class="rj">36.88</td>
+       <td class="rj">18.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.86</td>
+       <td class="rj">224</td>
+       <td class="rj">8.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+MT394">2025 MT394</a></td>
+       <td class="rj">282.8</td>
+       <td class="rj">47.8</td>
+       <td class="rj">9.6</td>
+       <td class="rj">0.19</td>
+       <td class="rj">30.19</td>
+       <td class="rj">37.29</td>
+       <td class="rj">339.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.39</td>
+       <td class="rj">228</td>
+       <td class="rj">7.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2022+WW24">2022 WW24</a></td>
+       <td class="rj">221.6</td>
+       <td class="rj">37.7</td>
+       <td class="rj">18.0</td>
+       <td class="rj">0.10</td>
+       <td class="rj">33.70</td>
+       <td class="rj">37.45</td>
+       <td class="rj">136.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">41.20</td>
+       <td class="rj">229</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NU547">2025 NU547</a></td>
+       <td class="rj">345.5</td>
+       <td class="rj">40.9</td>
+       <td class="rj">5.6</td>
+       <td class="rj">0.26</td>
+       <td class="rj">27.81</td>
+       <td class="rj">37.64</td>
+       <td class="rj">307.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.47</td>
+       <td class="rj">231</td>
+       <td class="rj">8.0</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=78799">78799</a>) Xewioso</td>
+       <td class="rj">248.2</td>
+       <td class="rj">46.8</td>
+       <td class="rj">14.3</td>
+       <td class="rj">0.24</td>
+       <td class="rj">28.50</td>
+       <td class="rj">37.68</td>
+       <td class="rj">155.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.85</td>
+       <td class="rj">231</td>
+       <td class="rj">4.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NB190">2025 NB190</a></td>
+       <td class="rj">322.4</td>
+       <td class="rj">6.5</td>
+       <td class="rj">9.4</td>
+       <td class="rj">0.16</td>
+       <td class="rj">31.84</td>
+       <td class="rj">38.02</td>
+       <td class="rj">341.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.20</td>
+       <td class="rj">234</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DP67">2026 DP67</a></td>
+       <td class="rj">100.3</td>
+       <td class="rj">14.7</td>
+       <td class="rj">15.1</td>
+       <td class="rj">0.26</td>
+       <td class="rj">28.82</td>
+       <td class="rj">38.77</td>
+       <td class="rj">95.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.71</td>
+       <td class="rj">241</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=38083">38083</a>) Rhadamanthus</td>
+       <td class="rj">78.7</td>
+       <td class="rj">10.1</td>
+       <td class="rj">12.8</td>
+       <td class="rj">0.15</td>
+       <td class="rj">32.89</td>
+       <td class="rj">38.85</td>
+       <td class="rj">109.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.81</td>
+       <td class="rj">242</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+MZ387">2025 MZ387</a></td>
+       <td class="rj">197.1</td>
+       <td class="rj">49.9</td>
+       <td class="rj">5.9</td>
+       <td class="rj">0.18</td>
+       <td class="rj">31.94</td>
+       <td class="rj">38.99</td>
+       <td class="rj">31.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.04</td>
+       <td class="rj">243</td>
+       <td class="rj">7.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+VM164">2015 VM164</a></td>
+       <td class="rj">331.9</td>
+       <td class="rj">54.1</td>
+       <td class="rj">18.3</td>
+       <td class="rj">0.25</td>
+       <td class="rj">29.30</td>
+       <td class="rj">39.06</td>
+       <td class="rj">18.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.83</td>
+       <td class="rj">244</td>
+       <td class="rj">9.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NP548">2025 NP548</a></td>
+       <td class="rj">17.9</td>
+       <td class="rj">20.6</td>
+       <td class="rj">6.1</td>
+       <td class="rj">0.16</td>
+       <td class="rj">32.68</td>
+       <td class="rj">39.09</td>
+       <td class="rj">297.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.49</td>
+       <td class="rj">244</td>
+       <td class="rj">7.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+HC195">2015 HC195</a></td>
+       <td class="rj">242.6</td>
+       <td class="rj">8.7</td>
+       <td class="rj">7.2</td>
+       <td class="rj">0.18</td>
+       <td class="rj">32.20</td>
+       <td class="rj">39.10</td>
+       <td class="rj">348.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.00</td>
+       <td class="rj">244</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=500834">500834</a>) </td>
+       <td class="rj">11.2</td>
+       <td class="rj">45.0</td>
+       <td class="rj">9.9</td>
+       <td class="rj">0.18</td>
+       <td class="rj">32.10</td>
+       <td class="rj">39.12</td>
+       <td class="rj">167.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.13</td>
+       <td class="rj">245</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+HY78">2004 HY78</a></td>
+       <td class="rj">193.1</td>
+       <td class="rj">25.2</td>
+       <td class="rj">12.6</td>
+       <td class="rj">0.19</td>
+       <td class="rj">31.58</td>
+       <td class="rj">39.12</td>
+       <td class="rj">22.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.66</td>
+       <td class="rj">245</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2002+GH166">2002 GH166</a></td>
+       <td class="rj">218.4</td>
+       <td class="rj">10.8</td>
+       <td class="rj">8.7</td>
+       <td class="rj">0.19</td>
+       <td class="rj">31.57</td>
+       <td class="rj">39.12</td>
+       <td class="rj">10.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.67</td>
+       <td class="rj">245</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GJ54">2015 GJ54</a></td>
+       <td class="rj">33.4</td>
+       <td class="rj">25.1</td>
+       <td class="rj">19.1</td>
+       <td class="rj">0.20</td>
+       <td class="rj">31.30</td>
+       <td class="rj">39.18</td>
+       <td class="rj">147.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.06</td>
+       <td class="rj">245</td>
+       <td class="rj">7.8</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=91133">91133</a>) </td>
+       <td class="rj">180.1</td>
+       <td class="rj">50.3</td>
+       <td class="rj">5.9</td>
+       <td class="rj">0.23</td>
+       <td class="rj">30.33</td>
+       <td class="rj">39.19</td>
+       <td class="rj">41.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.05</td>
+       <td class="rj">245</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DV70">2026 DV70</a></td>
+       <td class="rj">100.7</td>
+       <td class="rj">36.4</td>
+       <td class="rj">5.8</td>
+       <td class="rj">0.14</td>
+       <td class="rj">33.63</td>
+       <td class="rj">39.23</td>
+       <td class="rj">60.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.83</td>
+       <td class="rj">246</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+EV145">2026 EV145</a></td>
+       <td class="rj">163.2</td>
+       <td class="rj">54.2</td>
+       <td class="rj">15.2</td>
+       <td class="rj">0.16</td>
+       <td class="rj">32.90</td>
+       <td class="rj">39.25</td>
+       <td class="rj">11.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.61</td>
+       <td class="rj">246</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=131318">131318</a>) </td>
+       <td class="rj">170.5</td>
+       <td class="rj">2.0</td>
+       <td class="rj">13.7</td>
+       <td class="rj">0.17</td>
+       <td class="rj">32.42</td>
+       <td class="rj">39.28</td>
+       <td class="rj">43.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.15</td>
+       <td class="rj">246</td>
+       <td class="rj">7.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+QZ110">2019 QZ110</a></td>
+       <td class="rj">307.1</td>
+       <td class="rj">2.0</td>
+       <td class="rj">10.0</td>
+       <td class="rj">0.12</td>
+       <td class="rj">34.58</td>
+       <td class="rj">39.29</td>
+       <td class="rj">43.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.00</td>
+       <td class="rj">246</td>
+       <td class="rj">9.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GX54">2015 GX54</a></td>
+       <td class="rj">174.2</td>
+       <td class="rj">36.2</td>
+       <td class="rj">13.5</td>
+       <td class="rj">0.16</td>
+       <td class="rj">33.03</td>
+       <td class="rj">39.29</td>
+       <td class="rj">12.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.55</td>
+       <td class="rj">246</td>
+       <td class="rj">9.2</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=612547">612547</a>) </td>
+       <td class="rj">137.0</td>
+       <td class="rj">34.4</td>
+       <td class="rj">5.6</td>
+       <td class="rj">0.18</td>
+       <td class="rj">32.34</td>
+       <td class="rj">39.30</td>
+       <td class="rj">51.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.27</td>
+       <td class="rj">246</td>
+       <td class="rj">8.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2001+FN194">2001 FN194</a></td>
+       <td class="rj">251.2</td>
+       <td class="rj">0.4</td>
+       <td class="rj">9.4</td>
+       <td class="rj">0.15</td>
+       <td class="rj">33.35</td>
+       <td class="rj">39.30</td>
+       <td class="rj">342.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.25</td>
+       <td class="rj">246</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+KB19">2004 KB19</a></td>
+       <td class="rj">287.2</td>
+       <td class="rj">44.0</td>
+       <td class="rj">17.2</td>
+       <td class="rj">0.22</td>
+       <td class="rj">30.77</td>
+       <td class="rj">39.30</td>
+       <td class="rj">312.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.83</td>
+       <td class="rj">246</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=671593">671593</a>) </td>
+       <td class="rj">278.7</td>
+       <td class="rj">6.7</td>
+       <td class="rj">8.2</td>
+       <td class="rj">0.13</td>
+       <td class="rj">34.29</td>
+       <td class="rj">39.32</td>
+       <td class="rj">16.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.34</td>
+       <td class="rj">247</td>
+       <td class="rj">6.0</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=523704">523704</a>) </td>
+       <td class="rj">185.9</td>
+       <td class="rj">39.7</td>
+       <td class="rj">9.0</td>
+       <td class="rj">0.24</td>
+       <td class="rj">29.88</td>
+       <td class="rj">39.32</td>
+       <td class="rj">10.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.76</td>
+       <td class="rj">247</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+GS187">2019 GS187</a></td>
+       <td class="rj">32.2</td>
+       <td class="rj">18.9</td>
+       <td class="rj">10.7</td>
+       <td class="rj">0.21</td>
+       <td class="rj">31.03</td>
+       <td class="rj">39.32</td>
+       <td class="rj">118.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.61</td>
+       <td class="rj">247</td>
+       <td class="rj">8.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+GH137">2013 GH137</a></td>
+       <td class="rj">151.9</td>
+       <td class="rj">35.8</td>
+       <td class="rj">13.5</td>
+       <td class="rj">0.23</td>
+       <td class="rj">30.38</td>
+       <td class="rj">39.35</td>
+       <td class="rj">36.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.32</td>
+       <td class="rj">247</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+UO229">2014 UO229</a></td>
+       <td class="rj">347.5</td>
+       <td class="rj">3.3</td>
+       <td class="rj">10.1</td>
+       <td class="rj">0.16</td>
+       <td class="rj">33.03</td>
+       <td class="rj">39.35</td>
+       <td class="rj">32.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.67</td>
+       <td class="rj">247</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2002+GN32">2002 GN32</a></td>
+       <td class="rj">183.3</td>
+       <td class="rj">30.8</td>
+       <td class="rj">10.1</td>
+       <td class="rj">0.19</td>
+       <td class="rj">32.04</td>
+       <td class="rj">39.36</td>
+       <td class="rj">0.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.68</td>
+       <td class="rj">247</td>
+       <td class="rj">6.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GU54">2015 GU54</a></td>
+       <td class="rj">26.4</td>
+       <td class="rj">46.7</td>
+       <td class="rj">5.6</td>
+       <td class="rj">0.10</td>
+       <td class="rj">35.40</td>
+       <td class="rj">39.36</td>
+       <td class="rj">138.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">43.32</td>
+       <td class="rj">247</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2002+GL32">2002 GL32</a></td>
+       <td class="rj">191.3</td>
+       <td class="rj">11.1</td>
+       <td class="rj">7.1</td>
+       <td class="rj">0.13</td>
+       <td class="rj">34.44</td>
+       <td class="rj">39.37</td>
+       <td class="rj">33.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.29</td>
+       <td class="rj">247</td>
+       <td class="rj">7.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+UV228">2014 UV228</a></td>
+       <td class="rj">347.8</td>
+       <td class="rj">4.7</td>
+       <td class="rj">10.1</td>
+       <td class="rj">0.23</td>
+       <td class="rj">30.42</td>
+       <td class="rj">39.38</td>
+       <td class="rj">29.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.34</td>
+       <td class="rj">247</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+HZ78">2004 HZ78</a></td>
+       <td class="rj">220.3</td>
+       <td class="rj">25.8</td>
+       <td class="rj">13.3</td>
+       <td class="rj">0.15</td>
+       <td class="rj">33.60</td>
+       <td class="rj">39.40</td>
+       <td class="rj">359.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.19</td>
+       <td class="rj">247</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+RR277">2015 RR277</a></td>
+       <td class="rj">205.5</td>
+       <td class="rj">8.3</td>
+       <td class="rj">8.0</td>
+       <td class="rj">0.24</td>
+       <td class="rj">29.97</td>
+       <td class="rj">39.40</td>
+       <td class="rj">152.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.84</td>
+       <td class="rj">247</td>
+       <td class="rj">7.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+US10">2004 US10</a></td>
+       <td class="rj">6.4</td>
+       <td class="rj">14.1</td>
+       <td class="rj">10.3</td>
+       <td class="rj">0.22</td>
+       <td class="rj">30.86</td>
+       <td class="rj">39.41</td>
+       <td class="rj">12.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.95</td>
+       <td class="rj">247</td>
+       <td class="rj">9.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+DQ187">2017 DQ187</a></td>
+       <td class="rj">160.6</td>
+       <td class="rj">41.4</td>
+       <td class="rj">7.4</td>
+       <td class="rj">0.18</td>
+       <td class="rj">32.18</td>
+       <td class="rj">39.42</td>
+       <td class="rj">6.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.65</td>
+       <td class="rj">247</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+EJ96">2004 EJ96</a></td>
+       <td class="rj">232.2</td>
+       <td class="rj">18.7</td>
+       <td class="rj">9.3</td>
+       <td class="rj">0.24</td>
+       <td class="rj">30.07</td>
+       <td class="rj">39.43</td>
+       <td class="rj">350.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.79</td>
+       <td class="rj">248</td>
+       <td class="rj">8.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DP70">2026 DP70</a></td>
+       <td class="rj">15.1</td>
+       <td class="rj">37.1</td>
+       <td class="rj">9.2</td>
+       <td class="rj">0.15</td>
+       <td class="rj">33.59</td>
+       <td class="rj">39.43</td>
+       <td class="rj">152.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.26</td>
+       <td class="rj">248</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1998+WZ31">1998 WZ31</a></td>
+       <td class="rj">351.3</td>
+       <td class="rj">50.5</td>
+       <td class="rj">14.6</td>
+       <td class="rj">0.17</td>
+       <td class="rj">32.78</td>
+       <td class="rj">39.43</td>
+       <td class="rj">44.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.08</td>
+       <td class="rj">248</td>
+       <td class="rj">8.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2002+GQ32">2002 GQ32</a></td>
+       <td class="rj">177.0</td>
+       <td class="rj">26.8</td>
+       <td class="rj">5.8</td>
+       <td class="rj">0.18</td>
+       <td class="rj">32.39</td>
+       <td class="rj">39.44</td>
+       <td class="rj">360.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.49</td>
+       <td class="rj">248</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+UE10">2004 UE10</a></td>
+       <td class="rj">1.4</td>
+       <td class="rj">46.8</td>
+       <td class="rj">18.7</td>
+       <td class="rj">0.11</td>
+       <td class="rj">34.94</td>
+       <td class="rj">39.45</td>
+       <td class="rj">0.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">43.95</td>
+       <td class="rj">248</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2002+FP7">2002 FP7</a></td>
+       <td class="rj">183.3</td>
+       <td class="rj">1.2</td>
+       <td class="rj">8.6</td>
+       <td class="rj">0.19</td>
+       <td class="rj">31.86</td>
+       <td class="rj">39.46</td>
+       <td class="rj">0.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.06</td>
+       <td class="rj">248</td>
+       <td class="rj">8.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=531077">531077</a>) </td>
+       <td class="rj">42.9</td>
+       <td class="rj">48.4</td>
+       <td class="rj">9.7</td>
+       <td class="rj">0.19</td>
+       <td class="rj">31.93</td>
+       <td class="rj">39.46</td>
+       <td class="rj">100.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.00</td>
+       <td class="rj">248</td>
+       <td class="rj">6.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TL187">2013 TL187</a></td>
+       <td class="rj">349.2</td>
+       <td class="rj">25.1</td>
+       <td class="rj">18.8</td>
+       <td class="rj">0.20</td>
+       <td class="rj">31.38</td>
+       <td class="rj">39.48</td>
+       <td class="rj">15.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.57</td>
+       <td class="rj">248</td>
+       <td class="rj">8.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NZ562">2025 NZ562</a></td>
+       <td class="rj">153.7</td>
+       <td class="rj">2.2</td>
+       <td class="rj">14.6</td>
+       <td class="rj">0.05</td>
+       <td class="rj">37.67</td>
+       <td class="rj">39.48</td>
+       <td class="rj">197.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">41.30</td>
+       <td class="rj">248</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TF229">2013 TF229</a></td>
+       <td class="rj">206.2</td>
+       <td class="rj">29.5</td>
+       <td class="rj">14.6</td>
+       <td class="rj">0.16</td>
+       <td class="rj">33.13</td>
+       <td class="rj">39.48</td>
+       <td class="rj">145.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.84</td>
+       <td class="rj">248</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+NT86">2014 NT86</a></td>
+       <td class="rj">280.0</td>
+       <td class="rj">6.8</td>
+       <td class="rj">8.2</td>
+       <td class="rj">0.13</td>
+       <td class="rj">34.32</td>
+       <td class="rj">39.49</td>
+       <td class="rj">12.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.66</td>
+       <td class="rj">248</td>
+       <td class="rj">6.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TQ229">2013 TQ229</a></td>
+       <td class="rj">257.8</td>
+       <td class="rj">30.7</td>
+       <td class="rj">5.6</td>
+       <td class="rj">0.16</td>
+       <td class="rj">33.17</td>
+       <td class="rj">39.50</td>
+       <td class="rj">78.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.84</td>
+       <td class="rj">248</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GT54">2015 GT54</a></td>
+       <td class="rj">223.9</td>
+       <td class="rj">43.5</td>
+       <td class="rj">6.3</td>
+       <td class="rj">0.19</td>
+       <td class="rj">32.02</td>
+       <td class="rj">39.50</td>
+       <td class="rj">319.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.98</td>
+       <td class="rj">248</td>
+       <td class="rj">9.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1998+KF66">1998 KF66</a></td>
+       <td class="rj">182.3</td>
+       <td class="rj">16.3</td>
+       <td class="rj">6.2</td>
+       <td class="rj">0.21</td>
+       <td class="rj">31.14</td>
+       <td class="rj">39.51</td>
+       <td class="rj">359.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.88</td>
+       <td class="rj">248</td>
+       <td class="rj">9.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+GF137">2013 GF137</a></td>
+       <td class="rj">101.1</td>
+       <td class="rj">35.8</td>
+       <td class="rj">14.7</td>
+       <td class="rj">0.16</td>
+       <td class="rj">33.20</td>
+       <td class="rj">39.51</td>
+       <td class="rj">79.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.82</td>
+       <td class="rj">248</td>
+       <td class="rj">8.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UY410">2011 UY410</a></td>
+       <td class="rj">4.5</td>
+       <td class="rj">12.4</td>
+       <td class="rj">8.6</td>
+       <td class="rj">0.14</td>
+       <td class="rj">34.03</td>
+       <td class="rj">39.54</td>
+       <td class="rj">33.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.05</td>
+       <td class="rj">249</td>
+       <td class="rj">9.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2018+FL76">2018 FL76</a></td>
+       <td class="rj">327.4</td>
+       <td class="rj">8.2</td>
+       <td class="rj">13.9</td>
+       <td class="rj">0.09</td>
+       <td class="rj">36.08</td>
+       <td class="rj">39.54</td>
+       <td class="rj">218.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">43.01</td>
+       <td class="rj">249</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=523760">523760</a>) </td>
+       <td class="rj">207.1</td>
+       <td class="rj">40.6</td>
+       <td class="rj">9.8</td>
+       <td class="rj">0.14</td>
+       <td class="rj">34.14</td>
+       <td class="rj">39.56</td>
+       <td class="rj">238.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.97</td>
+       <td class="rj">249</td>
+       <td class="rj">5.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GR54">2015 GR54</a></td>
+       <td class="rj">212.4</td>
+       <td class="rj">36.5</td>
+       <td class="rj">10.0</td>
+       <td class="rj">0.23</td>
+       <td class="rj">30.45</td>
+       <td class="rj">39.56</td>
+       <td class="rj">335.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.66</td>
+       <td class="rj">249</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+PX74">2013 PX74</a></td>
+       <td class="rj">126.1</td>
+       <td class="rj">43.2</td>
+       <td class="rj">7.8</td>
+       <td class="rj">0.15</td>
+       <td class="rj">33.49</td>
+       <td class="rj">39.57</td>
+       <td class="rj">189.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.65</td>
+       <td class="rj">249</td>
+       <td class="rj">5.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UB411">2011 UB411</a></td>
+       <td class="rj">320.1</td>
+       <td class="rj">13.3</td>
+       <td class="rj">14.9</td>
+       <td class="rj">0.05</td>
+       <td class="rj">37.75</td>
+       <td class="rj">39.57</td>
+       <td class="rj">65.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">41.39</td>
+       <td class="rj">249</td>
+       <td class="rj">8.0</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=612533">612533</a>) </td>
+       <td class="rj">161.9</td>
+       <td class="rj">19.0</td>
+       <td class="rj">13.3</td>
+       <td class="rj">0.13</td>
+       <td class="rj">34.56</td>
+       <td class="rj">39.58</td>
+       <td class="rj">298.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.60</td>
+       <td class="rj">249</td>
+       <td class="rj">4.7</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=525258">525258</a>) </td>
+       <td class="rj">274.0</td>
+       <td class="rj">26.6</td>
+       <td class="rj">12.8</td>
+       <td class="rj">0.21</td>
+       <td class="rj">31.31</td>
+       <td class="rj">39.59</td>
+       <td class="rj">86.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.87</td>
+       <td class="rj">249</td>
+       <td class="rj">6.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+GL137">2013 GL137</a></td>
+       <td class="rj">234.2</td>
+       <td class="rj">44.5</td>
+       <td class="rj">10.4</td>
+       <td class="rj">0.21</td>
+       <td class="rj">31.44</td>
+       <td class="rj">39.60</td>
+       <td class="rj">327.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.76</td>
+       <td class="rj">249</td>
+       <td class="rj">8.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=84719">84719</a>) </td>
+       <td class="rj">289.3</td>
+       <td class="rj">23.1</td>
+       <td class="rj">14.0</td>
+       <td class="rj">0.26</td>
+       <td class="rj">29.25</td>
+       <td class="rj">39.61</td>
+       <td class="rj">87.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.97</td>
+       <td class="rj">249</td>
+       <td class="rj">5.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2023+FJ57">2023 FJ57</a></td>
+       <td class="rj">278.9</td>
+       <td class="rj">7.1</td>
+       <td class="rj">7.0</td>
+       <td class="rj">0.13</td>
+       <td class="rj">34.54</td>
+       <td class="rj">39.62</td>
+       <td class="rj">241.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.70</td>
+       <td class="rj">249</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=612332">612332</a>) </td>
+       <td class="rj">154.1</td>
+       <td class="rj">1.8</td>
+       <td class="rj">5.7</td>
+       <td class="rj">0.25</td>
+       <td class="rj">29.85</td>
+       <td class="rj">39.64</td>
+       <td class="rj">323.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.43</td>
+       <td class="rj">250</td>
+       <td class="rj">7.1</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=118228">118228</a>) </td>
+       <td class="rj">22.0</td>
+       <td class="rj">10.8</td>
+       <td class="rj">14.7</td>
+       <td class="rj">0.13</td>
+       <td class="rj">34.69</td>
+       <td class="rj">39.66</td>
+       <td class="rj">37.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.62</td>
+       <td class="rj">250</td>
+       <td class="rj">7.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+US410">2011 US410</a></td>
+       <td class="rj">291.3</td>
+       <td class="rj">20.6</td>
+       <td class="rj">11.9</td>
+       <td class="rj">0.25</td>
+       <td class="rj">29.60</td>
+       <td class="rj">39.66</td>
+       <td class="rj">71.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.73</td>
+       <td class="rj">250</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UW410">2011 UW410</a></td>
+       <td class="rj">285.8</td>
+       <td class="rj">17.9</td>
+       <td class="rj">10.7</td>
+       <td class="rj">0.22</td>
+       <td class="rj">30.89</td>
+       <td class="rj">39.67</td>
+       <td class="rj">77.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.45</td>
+       <td class="rj">250</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1998+WS31">1998 WS31</a></td>
+       <td class="rj">29.8</td>
+       <td class="rj">16.0</td>
+       <td class="rj">6.7</td>
+       <td class="rj">0.20</td>
+       <td class="rj">31.55</td>
+       <td class="rj">39.67</td>
+       <td class="rj">34.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.79</td>
+       <td class="rj">250</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DJ71">2026 DJ71</a></td>
+       <td class="rj">159.7</td>
+       <td class="rj">41.1</td>
+       <td class="rj">16.1</td>
+       <td class="rj">0.26</td>
+       <td class="rj">29.28</td>
+       <td class="rj">39.68</td>
+       <td class="rj">15.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">50.07</td>
+       <td class="rj">250</td>
+       <td class="rj">8.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2004+VX130">2004 VX130</a></td>
+       <td class="rj">292.9</td>
+       <td class="rj">44.4</td>
+       <td class="rj">5.7</td>
+       <td class="rj">0.21</td>
+       <td class="rj">31.48</td>
+       <td class="rj">39.68</td>
+       <td class="rj">75.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.88</td>
+       <td class="rj">250</td>
+       <td class="rj">7.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2005+GA187">2005 GA187</a></td>
+       <td class="rj">282.0</td>
+       <td class="rj">27.7</td>
+       <td class="rj">18.7</td>
+       <td class="rj">0.22</td>
+       <td class="rj">30.92</td>
+       <td class="rj">39.69</td>
+       <td class="rj">307.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.46</td>
+       <td class="rj">250</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=535231">535231</a>) </td>
+       <td class="rj">49.1</td>
+       <td class="rj">12.3</td>
+       <td class="rj">7.3</td>
+       <td class="rj">0.20</td>
+       <td class="rj">31.71</td>
+       <td class="rj">39.70</td>
+       <td class="rj">57.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.70</td>
+       <td class="rj">250</td>
+       <td class="rj">6.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1999+TR11">1999 TR11</a></td>
+       <td class="rj">347.4</td>
+       <td class="rj">54.6</td>
+       <td class="rj">17.1</td>
+       <td class="rj">0.25</td>
+       <td class="rj">29.79</td>
+       <td class="rj">39.73</td>
+       <td class="rj">43.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.67</td>
+       <td class="rj">250</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+SF350">2014 SF350</a></td>
+       <td class="rj">142.4</td>
+       <td class="rj">38.1</td>
+       <td class="rj">9.8</td>
+       <td class="rj">0.24</td>
+       <td class="rj">30.32</td>
+       <td class="rj">39.73</td>
+       <td class="rj">169.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.15</td>
+       <td class="rj">250</td>
+       <td class="rj">6.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+UO228">2014 UO228</a></td>
+       <td class="rj">332.8</td>
+       <td class="rj">7.9</td>
+       <td class="rj">6.8</td>
+       <td class="rj">0.12</td>
+       <td class="rj">34.84</td>
+       <td class="rj">39.74</td>
+       <td class="rj">54.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.63</td>
+       <td class="rj">250</td>
+       <td class="rj">9.1</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=575713">575713</a>) </td>
+       <td class="rj">107.9</td>
+       <td class="rj">19.8</td>
+       <td class="rj">13.5</td>
+       <td class="rj">0.18</td>
+       <td class="rj">32.51</td>
+       <td class="rj">39.74</td>
+       <td class="rj">304.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.98</td>
+       <td class="rj">251</td>
+       <td class="rj">5.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2010+TN182">2010 TN182</a></td>
+       <td class="rj">284.2</td>
+       <td class="rj">27.5</td>
+       <td class="rj">13.3</td>
+       <td class="rj">0.14</td>
+       <td class="rj">34.06</td>
+       <td class="rj">39.75</td>
+       <td class="rj">77.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.44</td>
+       <td class="rj">251</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2007+TQ436">2007 TQ436</a></td>
+       <td class="rj">358.4</td>
+       <td class="rj">16.3</td>
+       <td class="rj">8.9</td>
+       <td class="rj">0.25</td>
+       <td class="rj">29.69</td>
+       <td class="rj">39.75</td>
+       <td class="rj">0.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.81</td>
+       <td class="rj">251</td>
+       <td class="rj">10.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+ME348">2025 ME348</a></td>
+       <td class="rj">279.4</td>
+       <td class="rj">36.8</td>
+       <td class="rj">7.7</td>
+       <td class="rj">0.22</td>
+       <td class="rj">31.03</td>
+       <td class="rj">39.78</td>
+       <td class="rj">348.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.52</td>
+       <td class="rj">251</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+VD165">2015 VD165</a></td>
+       <td class="rj">102.5</td>
+       <td class="rj">50.6</td>
+       <td class="rj">12.0</td>
+       <td class="rj">0.23</td>
+       <td class="rj">30.80</td>
+       <td class="rj">39.78</td>
+       <td class="rj">298.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.77</td>
+       <td class="rj">251</td>
+       <td class="rj">8.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+UJ17">2013 UJ17</a></td>
+       <td class="rj">0.0</td>
+       <td class="rj">36.7</td>
+       <td class="rj">6.8</td>
+       <td class="rj">0.19</td>
+       <td class="rj">32.22</td>
+       <td class="rj">39.79</td>
+       <td class="rj">2.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.35</td>
+       <td class="rj">251</td>
+       <td class="rj">9.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+UF228">2014 UF228</a></td>
+       <td class="rj">41.4</td>
+       <td class="rj">8.3</td>
+       <td class="rj">12.6</td>
+       <td class="rj">0.23</td>
+       <td class="rj">30.85</td>
+       <td class="rj">39.81</td>
+       <td class="rj">3.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.76</td>
+       <td class="rj">251</td>
+       <td class="rj">7.9</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=529938">529938</a>) </td>
+       <td class="rj">29.6</td>
+       <td class="rj">44.8</td>
+       <td class="rj">5.6</td>
+       <td class="rj">0.17</td>
+       <td class="rj">32.91</td>
+       <td class="rj">39.81</td>
+       <td class="rj">342.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.71</td>
+       <td class="rj">251</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1998+UR43">1998 UR43</a></td>
+       <td class="rj">19.5</td>
+       <td class="rj">53.8</td>
+       <td class="rj">8.8</td>
+       <td class="rj">0.23</td>
+       <td class="rj">30.79</td>
+       <td class="rj">39.83</td>
+       <td class="rj">15.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.87</td>
+       <td class="rj">251</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=523655">523655</a>) </td>
+       <td class="rj">120.4</td>
+       <td class="rj">12.8</td>
+       <td class="rj">9.5</td>
+       <td class="rj">0.20</td>
+       <td class="rj">32.00</td>
+       <td class="rj">39.93</td>
+       <td class="rj">358.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.86</td>
+       <td class="rj">252</td>
+       <td class="rj">5.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GL56">2015 GL56</a></td>
+       <td class="rj">246.0</td>
+       <td class="rj">25.8</td>
+       <td class="rj">17.8</td>
+       <td class="rj">0.08</td>
+       <td class="rj">36.59</td>
+       <td class="rj">39.96</td>
+       <td class="rj">308.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">43.34</td>
+       <td class="rj">253</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+ND563">2025 ND563</a></td>
+       <td class="rj">125.3</td>
+       <td class="rj">12.0</td>
+       <td class="rj">11.6</td>
+       <td class="rj">0.24</td>
+       <td class="rj">30.53</td>
+       <td class="rj">40.03</td>
+       <td class="rj">236.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.53</td>
+       <td class="rj">253</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2016+GT390">2016 GT390</a></td>
+       <td class="rj">356.9</td>
+       <td class="rj">7.8</td>
+       <td class="rj">15.3</td>
+       <td class="rj">0.11</td>
+       <td class="rj">35.69</td>
+       <td class="rj">40.10</td>
+       <td class="rj">190.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.50</td>
+       <td class="rj">254</td>
+       <td class="rj">8.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+KU178">2015 KU178</a></td>
+       <td class="rj">96.0</td>
+       <td class="rj">43.0</td>
+       <td class="rj">20.8</td>
+       <td class="rj">0.10</td>
+       <td class="rj">35.98</td>
+       <td class="rj">40.17</td>
+       <td class="rj">106.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.36</td>
+       <td class="rj">255</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=523723">523723</a>) </td>
+       <td class="rj">198.1</td>
+       <td class="rj">1.0</td>
+       <td class="rj">17.4</td>
+       <td class="rj">0.05</td>
+       <td class="rj">38.20</td>
+       <td class="rj">40.35</td>
+       <td class="rj">144.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">42.49</td>
+       <td class="rj">256</td>
+       <td class="rj">5.8</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=576212">576212</a>) </td>
+       <td class="rj">319.6</td>
+       <td class="rj">47.7</td>
+       <td class="rj">16.6</td>
+       <td class="rj">0.02</td>
+       <td class="rj">39.67</td>
+       <td class="rj">40.43</td>
+       <td class="rj">229.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">41.20</td>
+       <td class="rj">257</td>
+       <td class="rj">6.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+BM239">2017 BM239</a></td>
+       <td class="rj">23.1</td>
+       <td class="rj">50.8</td>
+       <td class="rj">6.3</td>
+       <td class="rj">0.11</td>
+       <td class="rj">36.52</td>
+       <td class="rj">40.86</td>
+       <td class="rj">110.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.19</td>
+       <td class="rj">261</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1994+TH">1994 TH</a></td>
+       <td class="rj">356.6</td>
+       <td class="rj">12.1</td>
+       <td class="rj">16.1</td>
+       <td class="rj">0.00</td>
+       <td class="rj">40.94</td>
+       <td class="rj">40.94</td>
+       <td class="rj">0.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">40.94</td>
+       <td class="rj">262</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2003+HK57">2003 HK57</a></td>
+       <td class="rj">252.1</td>
+       <td class="rj">30.3</td>
+       <td class="rj">6.6</td>
+       <td class="rj">0.10</td>
+       <td class="rj">37.01</td>
+       <td class="rj">41.07</td>
+       <td class="rj">314.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.14</td>
+       <td class="rj">263</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NA190">2025 NA190</a></td>
+       <td class="rj">227.7</td>
+       <td class="rj">35.8</td>
+       <td class="rj">7.1</td>
+       <td class="rj">0.25</td>
+       <td class="rj">31.09</td>
+       <td class="rj">41.18</td>
+       <td class="rj">23.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">51.27</td>
+       <td class="rj">264</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+SH378">2014 SH378</a></td>
+       <td class="rj">21.5</td>
+       <td class="rj">36.8</td>
+       <td class="rj">16.8</td>
+       <td class="rj">0.07</td>
+       <td class="rj">38.36</td>
+       <td class="rj">41.31</td>
+       <td class="rj">298.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.25</td>
+       <td class="rj">265</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+RX157">2013 RX157</a></td>
+       <td class="rj">86.4</td>
+       <td class="rj">19.4</td>
+       <td class="rj">12.8</td>
+       <td class="rj">0.04</td>
+       <td class="rj">39.55</td>
+       <td class="rj">41.34</td>
+       <td class="rj">275.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">43.12</td>
+       <td class="rj">266</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=523741">523741</a>) </td>
+       <td class="rj">10.2</td>
+       <td class="rj">42.4</td>
+       <td class="rj">19.1</td>
+       <td class="rj">0.21</td>
+       <td class="rj">32.59</td>
+       <td class="rj">41.38</td>
+       <td class="rj">12.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">50.17</td>
+       <td class="rj">266</td>
+       <td class="rj">6.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+VS170">2015 VS170</a></td>
+       <td class="rj">330.8</td>
+       <td class="rj">50.3</td>
+       <td class="rj">18.2</td>
+       <td class="rj">0.02</td>
+       <td class="rj">40.68</td>
+       <td class="rj">41.66</td>
+       <td class="rj">42.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">42.65</td>
+       <td class="rj">269</td>
+       <td class="rj">8.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+EN129">2026 EN129</a></td>
+       <td class="rj">241.0</td>
+       <td class="rj">28.5</td>
+       <td class="rj">17.8</td>
+       <td class="rj">0.17</td>
+       <td class="rj">34.75</td>
+       <td class="rj">41.67</td>
+       <td class="rj">313.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.58</td>
+       <td class="rj">269</td>
+       <td class="rj">8.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GA58">2015 GA58</a></td>
+       <td class="rj">216.7</td>
+       <td class="rj">28.3</td>
+       <td class="rj">17.4</td>
+       <td class="rj">0.15</td>
+       <td class="rj">35.71</td>
+       <td class="rj">41.79</td>
+       <td class="rj">342.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.87</td>
+       <td class="rj">270</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+GL24">2026 GL24</a></td>
+       <td class="rj">141.1</td>
+       <td class="rj">16.3</td>
+       <td class="rj">14.5</td>
+       <td class="rj">0.06</td>
+       <td class="rj">39.51</td>
+       <td class="rj">41.90</td>
+       <td class="rj">68.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.28</td>
+       <td class="rj">271</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+MV400">2025 MV400</a></td>
+       <td class="rj">236.0</td>
+       <td class="rj">40.0</td>
+       <td class="rj">6.1</td>
+       <td class="rj">0.11</td>
+       <td class="rj">37.26</td>
+       <td class="rj">41.96</td>
+       <td class="rj">31.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.66</td>
+       <td class="rj">272</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=523780">523780</a>) </td>
+       <td class="rj">226.4</td>
+       <td class="rj">53.2</td>
+       <td class="rj">17.5</td>
+       <td class="rj">0.14</td>
+       <td class="rj">36.16</td>
+       <td class="rj">42.00</td>
+       <td class="rj">275.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.84</td>
+       <td class="rj">272</td>
+       <td class="rj">5.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2018+HS12">2018 HS12</a></td>
+       <td class="rj">200.3</td>
+       <td class="rj">1.1</td>
+       <td class="rj">14.8</td>
+       <td class="rj">0.19</td>
+       <td class="rj">34.22</td>
+       <td class="rj">42.01</td>
+       <td class="rj">350.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.81</td>
+       <td class="rj">272</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+CL30">2019 CL30</a></td>
+       <td class="rj">141.5</td>
+       <td class="rj">36.0</td>
+       <td class="rj">7.2</td>
+       <td class="rj">0.07</td>
+       <td class="rj">39.15</td>
+       <td class="rj">42.04</td>
+       <td class="rj">11.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.93</td>
+       <td class="rj">273</td>
+       <td class="rj">9.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+MR351">2025 MR351</a></td>
+       <td class="rj">339.4</td>
+       <td class="rj">15.0</td>
+       <td class="rj">8.0</td>
+       <td class="rj">0.26</td>
+       <td class="rj">31.27</td>
+       <td class="rj">42.06</td>
+       <td class="rj">336.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">52.85</td>
+       <td class="rj">273</td>
+       <td class="rj">6.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DM64">2026 DM64</a></td>
+       <td class="rj">352.9</td>
+       <td class="rj">38.1</td>
+       <td class="rj">16.8</td>
+       <td class="rj">0.14</td>
+       <td class="rj">36.39</td>
+       <td class="rj">42.15</td>
+       <td class="rj">143.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.90</td>
+       <td class="rj">274</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1999+HY11">1999 HY11</a></td>
+       <td class="rj">151.9</td>
+       <td class="rj">35.9</td>
+       <td class="rj">6.2</td>
+       <td class="rj">0.06</td>
+       <td class="rj">39.64</td>
+       <td class="rj">42.16</td>
+       <td class="rj">360.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.68</td>
+       <td class="rj">274</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+EW8">2019 EW8</a></td>
+       <td class="rj">149.0</td>
+       <td class="rj">17.3</td>
+       <td class="rj">13.6</td>
+       <td class="rj">0.20</td>
+       <td class="rj">33.76</td>
+       <td class="rj">42.22</td>
+       <td class="rj">15.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">50.68</td>
+       <td class="rj">274</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1994+TG">1994 TG</a></td>
+       <td class="rj">353.0</td>
+       <td class="rj">15.5</td>
+       <td class="rj">6.8</td>
+       <td class="rj">0.00</td>
+       <td class="rj">42.25</td>
+       <td class="rj">42.25</td>
+       <td class="rj">0.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">42.25</td>
+       <td class="rj">275</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2001+RY143">2001 RY143</a></td>
+       <td class="rj">241.6</td>
+       <td class="rj">0.6</td>
+       <td class="rj">6.9</td>
+       <td class="rj">0.15</td>
+       <td class="rj">35.93</td>
+       <td class="rj">42.26</td>
+       <td class="rj">151.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.59</td>
+       <td class="rj">275</td>
+       <td class="rj">7.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UX411">2011 UX411</a></td>
+       <td class="rj">313.4</td>
+       <td class="rj">24.2</td>
+       <td class="rj">7.2</td>
+       <td class="rj">0.10</td>
+       <td class="rj">38.11</td>
+       <td class="rj">42.29</td>
+       <td class="rj">56.1</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.47</td>
+       <td class="rj">275</td>
+       <td class="rj">8.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+SU100">2013 SU100</a></td>
+       <td class="rj">229.6</td>
+       <td class="rj">21.5</td>
+       <td class="rj">9.7</td>
+       <td class="rj">0.23</td>
+       <td class="rj">32.43</td>
+       <td class="rj">42.29</td>
+       <td class="rj">103.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">52.16</td>
+       <td class="rj">275</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+VQ170">2015 VQ170</a></td>
+       <td class="rj">40.2</td>
+       <td class="rj">51.2</td>
+       <td class="rj">10.6</td>
+       <td class="rj">0.14</td>
+       <td class="rj">36.50</td>
+       <td class="rj">42.30</td>
+       <td class="rj">333.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.11</td>
+       <td class="rj">275</td>
+       <td class="rj">8.7</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=500829">500829</a>) </td>
+       <td class="rj">357.1</td>
+       <td class="rj">40.9</td>
+       <td class="rj">12.1</td>
+       <td class="rj">0.16</td>
+       <td class="rj">35.74</td>
+       <td class="rj">42.30</td>
+       <td class="rj">189.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.87</td>
+       <td class="rj">275</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2012+BY154">2012 BY154</a></td>
+       <td class="rj">191.2</td>
+       <td class="rj">3.7</td>
+       <td class="rj">7.1</td>
+       <td class="rj">0.17</td>
+       <td class="rj">35.16</td>
+       <td class="rj">42.32</td>
+       <td class="rj">351.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.49</td>
+       <td class="rj">275</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GO55">2015 GO55</a></td>
+       <td class="rj">220.7</td>
+       <td class="rj">43.8</td>
+       <td class="rj">8.4</td>
+       <td class="rj">0.12</td>
+       <td class="rj">37.32</td>
+       <td class="rj">42.33</td>
+       <td class="rj">322.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.34</td>
+       <td class="rj">275</td>
+       <td class="rj">8.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UM411">2011 UM411</a></td>
+       <td class="rj">196.0</td>
+       <td class="rj">11.5</td>
+       <td class="rj">9.4</td>
+       <td class="rj">0.14</td>
+       <td class="rj">36.28</td>
+       <td class="rj">42.37</td>
+       <td class="rj">203.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.46</td>
+       <td class="rj">276</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=143751">143751</a>) </td>
+       <td class="rj">346.9</td>
+       <td class="rj">29.1</td>
+       <td class="rj">7.6</td>
+       <td class="rj">0.26</td>
+       <td class="rj">31.49</td>
+       <td class="rj">42.39</td>
+       <td class="rj">23.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">53.29</td>
+       <td class="rj">276</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+UN229">2014 UN229</a></td>
+       <td class="rj">82.7</td>
+       <td class="rj">5.3</td>
+       <td class="rj">8.3</td>
+       <td class="rj">0.07</td>
+       <td class="rj">39.32</td>
+       <td class="rj">42.43</td>
+       <td class="rj">320.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.54</td>
+       <td class="rj">276</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TH172">2013 TH172</a></td>
+       <td class="rj">288.7</td>
+       <td class="rj">42.7</td>
+       <td class="rj">11.5</td>
+       <td class="rj">0.26</td>
+       <td class="rj">31.51</td>
+       <td class="rj">42.44</td>
+       <td class="rj">40.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">53.37</td>
+       <td class="rj">276</td>
+       <td class="rj">7.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+ME70">2014 ME70</a></td>
+       <td class="rj">273.1</td>
+       <td class="rj">1.0</td>
+       <td class="rj">7.8</td>
+       <td class="rj">0.15</td>
+       <td class="rj">36.18</td>
+       <td class="rj">42.50</td>
+       <td class="rj">37.6</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.83</td>
+       <td class="rj">277</td>
+       <td class="rj">6.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+UD241">2014 UD241</a></td>
+       <td class="rj">62.1</td>
+       <td class="rj">40.7</td>
+       <td class="rj">12.5</td>
+       <td class="rj">0.05</td>
+       <td class="rj">40.53</td>
+       <td class="rj">42.56</td>
+       <td class="rj">280.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">44.59</td>
+       <td class="rj">278</td>
+       <td class="rj">7.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+DN171">2017 DN171</a></td>
+       <td class="rj">114.3</td>
+       <td class="rj">20.3</td>
+       <td class="rj">19.5</td>
+       <td class="rj">0.10</td>
+       <td class="rj">38.42</td>
+       <td class="rj">42.57</td>
+       <td class="rj">57.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.72</td>
+       <td class="rj">278</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+CF30">2019 CF30</a></td>
+       <td class="rj">215.1</td>
+       <td class="rj">51.2</td>
+       <td class="rj">6.0</td>
+       <td class="rj">0.13</td>
+       <td class="rj">36.87</td>
+       <td class="rj">42.62</td>
+       <td class="rj">300.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.36</td>
+       <td class="rj">278</td>
+       <td class="rj">8.7</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=523677">523677</a>) </td>
+       <td class="rj">10.5</td>
+       <td class="rj">39.3</td>
+       <td class="rj">12.4</td>
+       <td class="rj">0.17</td>
+       <td class="rj">35.37</td>
+       <td class="rj">42.63</td>
+       <td class="rj">11.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.88</td>
+       <td class="rj">278</td>
+       <td class="rj">6.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2001+KQ76">2001 KQ76</a></td>
+       <td class="rj">246.7</td>
+       <td class="rj">47.8</td>
+       <td class="rj">6.2</td>
+       <td class="rj">0.10</td>
+       <td class="rj">38.58</td>
+       <td class="rj">42.63</td>
+       <td class="rj">321.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.68</td>
+       <td class="rj">278</td>
+       <td class="rj">6.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+FY562">2015 FY562</a></td>
+       <td class="rj">121.3</td>
+       <td class="rj">1.9</td>
+       <td class="rj">10.9</td>
+       <td class="rj">0.10</td>
+       <td class="rj">38.36</td>
+       <td class="rj">42.65</td>
+       <td class="rj">60.8</td>
+       <td class="rj">0.004</td>
+       <td class="rj">46.95</td>
+       <td class="rj">279</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TT227">2013 TT227</a></td>
+       <td class="rj">25.2</td>
+       <td class="rj">10.9</td>
+       <td class="rj">5.9</td>
+       <td class="rj">0.12</td>
+       <td class="rj">37.74</td>
+       <td class="rj">42.66</td>
+       <td class="rj">353.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.59</td>
+       <td class="rj">279</td>
+       <td class="rj">8.0</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=482824">482824</a>) </td>
+       <td class="rj">145.9</td>
+       <td class="rj">43.2</td>
+       <td class="rj">18.6</td>
+       <td class="rj">0.23</td>
+       <td class="rj">32.80</td>
+       <td class="rj">42.67</td>
+       <td class="rj">324.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">52.54</td>
+       <td class="rj">279</td>
+       <td class="rj">4.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+FG62">2014 FG62</a></td>
+       <td class="rj">351.0</td>
+       <td class="rj">11.1</td>
+       <td class="rj">14.6</td>
+       <td class="rj">0.11</td>
+       <td class="rj">38.11</td>
+       <td class="rj">42.68</td>
+       <td class="rj">206.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.24</td>
+       <td class="rj">279</td>
+       <td class="rj">6.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=524612">524612</a>) </td>
+       <td class="rj">183.9</td>
+       <td class="rj">0.7</td>
+       <td class="rj">16.0</td>
+       <td class="rj">0.12</td>
+       <td class="rj">37.64</td>
+       <td class="rj">42.68</td>
+       <td class="rj">181.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.72</td>
+       <td class="rj">279</td>
+       <td class="rj">6.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+HV21">2026 HV21</a></td>
+       <td class="rj">273.9</td>
+       <td class="rj">8.2</td>
+       <td class="rj">19.9</td>
+       <td class="rj">0.25</td>
+       <td class="rj">31.94</td>
+       <td class="rj">42.71</td>
+       <td class="rj">332.5</td>
+       <td class="rj">0.004</td>
+       <td class="rj">53.48</td>
+       <td class="rj">279</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TD172">2013 TD172</a></td>
+       <td class="rj">84.0</td>
+       <td class="rj">6.0</td>
+       <td class="rj">11.0</td>
+       <td class="rj">0.17</td>
+       <td class="rj">35.71</td>
+       <td class="rj">42.78</td>
+       <td class="rj">310.9</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.86</td>
+       <td class="rj">280</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NS549">2025 NS549</a></td>
+       <td class="rj">337.0</td>
+       <td class="rj">43.9</td>
+       <td class="rj">5.8</td>
+       <td class="rj">0.16</td>
+       <td class="rj">35.92</td>
+       <td class="rj">42.80</td>
+       <td class="rj">305.2</td>
+       <td class="rj">0.004</td>
+       <td class="rj">49.69</td>
+       <td class="rj">280</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UH412">2011 UH412</a></td>
+       <td class="rj">92.9</td>
+       <td class="rj">21.5</td>
+       <td class="rj">15.1</td>
+       <td class="rj">0.12</td>
+       <td class="rj">37.69</td>
+       <td class="rj">42.85</td>
+       <td class="rj">311.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.00</td>
+       <td class="rj">280</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+CB31">2019 CB31</a></td>
+       <td class="rj">164.2</td>
+       <td class="rj">50.3</td>
+       <td class="rj">6.3</td>
+       <td class="rj">0.07</td>
+       <td class="rj">39.73</td>
+       <td class="rj">42.85</td>
+       <td class="rj">341.3</td>
+       <td class="rj">0.004</td>
+       <td class="rj">45.98</td>
+       <td class="rj">281</td>
+       <td class="rj">8.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NL551">2025 NL551</a></td>
+       <td class="rj">36.5</td>
+       <td class="rj">33.0</td>
+       <td class="rj">6.8</td>
+       <td class="rj">0.21</td>
+       <td class="rj">33.86</td>
+       <td class="rj">42.90</td>
+       <td class="rj">278.7</td>
+       <td class="rj">0.004</td>
+       <td class="rj">51.93</td>
+       <td class="rj">281</td>
+       <td class="rj">6.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NU548">2025 NU548</a></td>
+       <td class="rj">343.4</td>
+       <td class="rj">7.3</td>
+       <td class="rj">12.2</td>
+       <td class="rj">0.13</td>
+       <td class="rj">37.44</td>
+       <td class="rj">42.93</td>
+       <td class="rj">337.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">48.41</td>
+       <td class="rj">281</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+RN279">2015 RN279</a></td>
+       <td class="rj">310.1</td>
+       <td class="rj">6.2</td>
+       <td class="rj">15.5</td>
+       <td class="rj">0.11</td>
+       <td class="rj">38.19</td>
+       <td class="rj">42.93</td>
+       <td class="rj">54.4</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.66</td>
+       <td class="rj">281</td>
+       <td class="rj">8.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TJ187">2013 TJ187</a></td>
+       <td class="rj">226.1</td>
+       <td class="rj">38.1</td>
+       <td class="rj">10.7</td>
+       <td class="rj">0.10</td>
+       <td class="rj">38.78</td>
+       <td class="rj">42.96</td>
+       <td class="rj">102.0</td>
+       <td class="rj">0.004</td>
+       <td class="rj">47.13</td>
+       <td class="rj">282</td>
+       <td class="rj">7.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NH560">2025 NH560</a></td>
+       <td class="rj">188.8</td>
+       <td class="rj">17.1</td>
+       <td class="rj">8.2</td>
+       <td class="rj">0.11</td>
+       <td class="rj">38.08</td>
+       <td class="rj">42.99</td>
+       <td class="rj">120.3</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.90</td>
+       <td class="rj">282</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GQ56">2015 GQ56</a></td>
+       <td class="rj">332.5</td>
+       <td class="rj">24.7</td>
+       <td class="rj">18.2</td>
+       <td class="rj">0.11</td>
+       <td class="rj">38.43</td>
+       <td class="rj">43.00</td>
+       <td class="rj">218.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.57</td>
+       <td class="rj">282</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2002+PE149">2002 PE149</a></td>
+       <td class="rj">282.8</td>
+       <td class="rj">27.1</td>
+       <td class="rj">6.1</td>
+       <td class="rj">0.00</td>
+       <td class="rj">43.05</td>
+       <td class="rj">43.05</td>
+       <td class="rj">0.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">43.05</td>
+       <td class="rj">282</td>
+       <td class="rj">6.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UY412">2011 UY412</a></td>
+       <td class="rj">18.9</td>
+       <td class="rj">16.0</td>
+       <td class="rj">7.9</td>
+       <td class="rj">0.03</td>
+       <td class="rj">41.69</td>
+       <td class="rj">43.06</td>
+       <td class="rj">358.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">44.42</td>
+       <td class="rj">283</td>
+       <td class="rj">8.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+RF280">2015 RF280</a></td>
+       <td class="rj">352.5</td>
+       <td class="rj">9.8</td>
+       <td class="rj">20.2</td>
+       <td class="rj">0.09</td>
+       <td class="rj">39.30</td>
+       <td class="rj">43.10</td>
+       <td class="rj">20.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.90</td>
+       <td class="rj">283</td>
+       <td class="rj">9.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2023+BY21">2023 BY21</a></td>
+       <td class="rj">110.8</td>
+       <td class="rj">35.2</td>
+       <td class="rj">11.7</td>
+       <td class="rj">0.11</td>
+       <td class="rj">38.55</td>
+       <td class="rj">43.11</td>
+       <td class="rj">57.4</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.68</td>
+       <td class="rj">283</td>
+       <td class="rj">9.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+HB198">2015 HB198</a></td>
+       <td class="rj">27.3</td>
+       <td class="rj">18.6</td>
+       <td class="rj">11.6</td>
+       <td class="rj">0.02</td>
+       <td class="rj">42.22</td>
+       <td class="rj">43.13</td>
+       <td class="rj">168.7</td>
+       <td class="rj">0.003</td>
+       <td class="rj">44.04</td>
+       <td class="rj">283</td>
+       <td class="rj">6.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2016+QZ134">2016 QZ134</a></td>
+       <td class="rj">73.7</td>
+       <td class="rj">7.0</td>
+       <td class="rj">20.7</td>
+       <td class="rj">0.13</td>
+       <td class="rj">37.72</td>
+       <td class="rj">43.13</td>
+       <td class="rj">298.8</td>
+       <td class="rj">0.003</td>
+       <td class="rj">48.54</td>
+       <td class="rj">283</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+RX279">2015 RX279</a></td>
+       <td class="rj">19.4</td>
+       <td class="rj">5.4</td>
+       <td class="rj">16.0</td>
+       <td class="rj">0.04</td>
+       <td class="rj">41.36</td>
+       <td class="rj">43.13</td>
+       <td class="rj">350.8</td>
+       <td class="rj">0.003</td>
+       <td class="rj">44.91</td>
+       <td class="rj">283</td>
+       <td class="rj">8.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+EA135">2026 EA135</a></td>
+       <td class="rj">288.9</td>
+       <td class="rj">29.5</td>
+       <td class="rj">6.7</td>
+       <td class="rj">0.09</td>
+       <td class="rj">39.20</td>
+       <td class="rj">43.15</td>
+       <td class="rj">259.3</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.09</td>
+       <td class="rj">283</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+UA18">2013 UA18</a></td>
+       <td class="rj">137.1</td>
+       <td class="rj">26.9</td>
+       <td class="rj">6.8</td>
+       <td class="rj">0.02</td>
+       <td class="rj">42.40</td>
+       <td class="rj">43.16</td>
+       <td class="rj">230.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">43.92</td>
+       <td class="rj">284</td>
+       <td class="rj">8.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+TB172">2013 TB172</a></td>
+       <td class="rj">328.6</td>
+       <td class="rj">35.2</td>
+       <td class="rj">11.6</td>
+       <td class="rj">0.20</td>
+       <td class="rj">34.67</td>
+       <td class="rj">43.19</td>
+       <td class="rj">20.1</td>
+       <td class="rj">0.003</td>
+       <td class="rj">51.72</td>
+       <td class="rj">284</td>
+       <td class="rj">7.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+EJ131">2026 EJ131</a></td>
+       <td class="rj">218.4</td>
+       <td class="rj">29.9</td>
+       <td class="rj">10.4</td>
+       <td class="rj">0.13</td>
+       <td class="rj">37.81</td>
+       <td class="rj">43.23</td>
+       <td class="rj">328.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">48.66</td>
+       <td class="rj">284</td>
+       <td class="rj">7.9</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=415720">415720</a>) </td>
+       <td class="rj">331.7</td>
+       <td class="rj">14.2</td>
+       <td class="rj">7.7</td>
+       <td class="rj">0.07</td>
+       <td class="rj">40.03</td>
+       <td class="rj">43.26</td>
+       <td class="rj">52.3</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.49</td>
+       <td class="rj">285</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+EA58">2017 EA58</a></td>
+       <td class="rj">179.2</td>
+       <td class="rj">46.0</td>
+       <td class="rj">11.5</td>
+       <td class="rj">0.12</td>
+       <td class="rj">38.18</td>
+       <td class="rj">43.26</td>
+       <td class="rj">345.3</td>
+       <td class="rj">0.003</td>
+       <td class="rj">48.34</td>
+       <td class="rj">285</td>
+       <td class="rj">8.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NK552">2025 NK552</a></td>
+       <td class="rj">251.6</td>
+       <td class="rj">52.4</td>
+       <td class="rj">8.3</td>
+       <td class="rj">0.10</td>
+       <td class="rj">39.02</td>
+       <td class="rj">43.29</td>
+       <td class="rj">42.3</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.57</td>
+       <td class="rj">285</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NS192">2025 NS192</a></td>
+       <td class="rj">289.6</td>
+       <td class="rj">31.6</td>
+       <td class="rj">7.6</td>
+       <td class="rj">0.07</td>
+       <td class="rj">40.17</td>
+       <td class="rj">43.32</td>
+       <td class="rj">19.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.48</td>
+       <td class="rj">285</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2011+UB412">2011 UB412</a></td>
+       <td class="rj">248.4</td>
+       <td class="rj">14.5</td>
+       <td class="rj">15.3</td>
+       <td class="rj">0.06</td>
+       <td class="rj">40.62</td>
+       <td class="rj">43.39</td>
+       <td class="rj">129.9</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.15</td>
+       <td class="rj">286</td>
+       <td class="rj">7.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2003+UX292">2003 UX292</a></td>
+       <td class="rj">353.0</td>
+       <td class="rj">46.0</td>
+       <td class="rj">10.6</td>
+       <td class="rj">0.11</td>
+       <td class="rj">38.71</td>
+       <td class="rj">43.46</td>
+       <td class="rj">21.9</td>
+       <td class="rj">0.003</td>
+       <td class="rj">48.20</td>
+       <td class="rj">286</td>
+       <td class="rj">5.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+SA112">2013 SA112</a></td>
+       <td class="rj">358.7</td>
+       <td class="rj">8.8</td>
+       <td class="rj">11.7</td>
+       <td class="rj">0.09</td>
+       <td class="rj">39.81</td>
+       <td class="rj">43.52</td>
+       <td class="rj">7.2</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.23</td>
+       <td class="rj">287</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1999+JD132">1999 JD132</a></td>
+       <td class="rj">108.1</td>
+       <td class="rj">30.9</td>
+       <td class="rj">10.5</td>
+       <td class="rj">0.06</td>
+       <td class="rj">40.79</td>
+       <td class="rj">43.58</td>
+       <td class="rj">91.4</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.37</td>
+       <td class="rj">288</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+EM141">2026 EM141</a></td>
+       <td class="rj">356.9</td>
+       <td class="rj">8.0</td>
+       <td class="rj">10.1</td>
+       <td class="rj">0.07</td>
+       <td class="rj">40.43</td>
+       <td class="rj">43.58</td>
+       <td class="rj">214.9</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.73</td>
+       <td class="rj">288</td>
+       <td class="rj">6.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2021+RS269">2021 RS269</a></td>
+       <td class="rj">250.5</td>
+       <td class="rj">0.2</td>
+       <td class="rj">7.2</td>
+       <td class="rj">0.03</td>
+       <td class="rj">42.18</td>
+       <td class="rj">43.60</td>
+       <td class="rj">105.4</td>
+       <td class="rj">0.003</td>
+       <td class="rj">45.02</td>
+       <td class="rj">288</td>
+       <td class="rj">9.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+GL55">2015 GL55</a></td>
+       <td class="rj">168.9</td>
+       <td class="rj">39.1</td>
+       <td class="rj">11.3</td>
+       <td class="rj">0.05</td>
+       <td class="rj">41.34</td>
+       <td class="rj">43.62</td>
+       <td class="rj">10.9</td>
+       <td class="rj">0.003</td>
+       <td class="rj">45.90</td>
+       <td class="rj">288</td>
+       <td class="rj">7.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+FR34">2026 FR34</a></td>
+       <td class="rj">226.9</td>
+       <td class="rj">2.7</td>
+       <td class="rj">9.1</td>
+       <td class="rj">0.18</td>
+       <td class="rj">35.56</td>
+       <td class="rj">43.62</td>
+       <td class="rj">350.4</td>
+       <td class="rj">0.003</td>
+       <td class="rj">51.68</td>
+       <td class="rj">288</td>
+       <td class="rj">6.6</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+FY490">2015 FY490</a></td>
+       <td class="rj">128.6</td>
+       <td class="rj">2.7</td>
+       <td class="rj">12.7</td>
+       <td class="rj">0.16</td>
+       <td class="rj">36.55</td>
+       <td class="rj">43.71</td>
+       <td class="rj">49.8</td>
+       <td class="rj">0.003</td>
+       <td class="rj">50.86</td>
+       <td class="rj">289</td>
+       <td class="rj">8.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+SZ100">2013 SZ100</a></td>
+       <td class="rj">161.7</td>
+       <td class="rj">27.9</td>
+       <td class="rj">8.5</td>
+       <td class="rj">0.07</td>
+       <td class="rj">40.73</td>
+       <td class="rj">43.73</td>
+       <td class="rj">196.4</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.73</td>
+       <td class="rj">289</td>
+       <td class="rj">8.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+SP100">2013 SP100</a></td>
+       <td class="rj">280.2</td>
+       <td class="rj">18.8</td>
+       <td class="rj">8.4</td>
+       <td class="rj">0.14</td>
+       <td class="rj">37.57</td>
+       <td class="rj">43.74</td>
+       <td class="rj">66.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.91</td>
+       <td class="rj">289</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+PY330">2015 PY330</a></td>
+       <td class="rj">340.7</td>
+       <td class="rj">34.4</td>
+       <td class="rj">7.4</td>
+       <td class="rj">0.20</td>
+       <td class="rj">34.82</td>
+       <td class="rj">43.74</td>
+       <td class="rj">316.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">52.66</td>
+       <td class="rj">289</td>
+       <td class="rj">6.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=119067">119067</a>) </td>
+       <td class="rj">303.1</td>
+       <td class="rj">42.9</td>
+       <td class="rj">7.2</td>
+       <td class="rj">0.19</td>
+       <td class="rj">35.31</td>
+       <td class="rj">43.79</td>
+       <td class="rj">304.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">52.27</td>
+       <td class="rj">290</td>
+       <td class="rj">6.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+DF170">2017 DF170</a></td>
+       <td class="rj">175.7</td>
+       <td class="rj">28.4</td>
+       <td class="rj">11.8</td>
+       <td class="rj">0.22</td>
+       <td class="rj">34.19</td>
+       <td class="rj">43.82</td>
+       <td class="rj">2.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">53.44</td>
+       <td class="rj">290</td>
+       <td class="rj">10.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2005+GZ186">2005 GZ186</a></td>
+       <td class="rj">154.0</td>
+       <td class="rj">36.0</td>
+       <td class="rj">7.5</td>
+       <td class="rj">0.13</td>
+       <td class="rj">38.18</td>
+       <td class="rj">43.83</td>
+       <td class="rj">360.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.48</td>
+       <td class="rj">290</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DS71">2026 DS71</a></td>
+       <td class="rj">116.4</td>
+       <td class="rj">40.0</td>
+       <td class="rj">9.0</td>
+       <td class="rj">0.13</td>
+       <td class="rj">38.16</td>
+       <td class="rj">43.83</td>
+       <td class="rj">58.3</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.50</td>
+       <td class="rj">290</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+QL14">2015 QL14</a></td>
+       <td class="rj">351.1</td>
+       <td class="rj">26.4</td>
+       <td class="rj">12.2</td>
+       <td class="rj">0.12</td>
+       <td class="rj">38.73</td>
+       <td class="rj">43.84</td>
+       <td class="rj">305.8</td>
+       <td class="rj">0.003</td>
+       <td class="rj">48.95</td>
+       <td class="rj">290</td>
+       <td class="rj">7.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2025+NH559">2025 NH559</a></td>
+       <td class="rj">302.4</td>
+       <td class="rj">32.8</td>
+       <td class="rj">8.6</td>
+       <td class="rj">0.07</td>
+       <td class="rj">40.86</td>
+       <td class="rj">43.86</td>
+       <td class="rj">350.1</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.86</td>
+       <td class="rj">290</td>
+       <td class="rj">7.1</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=119066">119066</a>) </td>
+       <td class="rj">271.3</td>
+       <td class="rj">47.7</td>
+       <td class="rj">6.7</td>
+       <td class="rj">0.08</td>
+       <td class="rj">40.17</td>
+       <td class="rj">43.86</td>
+       <td class="rj">317.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.56</td>
+       <td class="rj">291</td>
+       <td class="rj">6.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2015+FD564">2015 FD564</a></td>
+       <td class="rj">36.5</td>
+       <td class="rj">1.1</td>
+       <td class="rj">6.7</td>
+       <td class="rj">0.17</td>
+       <td class="rj">36.54</td>
+       <td class="rj">43.88</td>
+       <td class="rj">142.1</td>
+       <td class="rj">0.003</td>
+       <td class="rj">51.22</td>
+       <td class="rj">291</td>
+       <td class="rj">8.3</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=307616">307616</a>) </td>
+       <td class="rj">85.8</td>
+       <td class="rj">17.8</td>
+       <td class="rj">10.4</td>
+       <td class="rj">0.08</td>
+       <td class="rj">40.42</td>
+       <td class="rj">43.90</td>
+       <td class="rj">292.3</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.39</td>
+       <td class="rj">291</td>
+       <td class="rj">5.1</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=555678">555678</a>) </td>
+       <td class="rj">50.1</td>
+       <td class="rj">20.3</td>
+       <td class="rj">7.9</td>
+       <td class="rj">0.18</td>
+       <td class="rj">36.11</td>
+       <td class="rj">43.91</td>
+       <td class="rj">98.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">51.71</td>
+       <td class="rj">291</td>
+       <td class="rj">5.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2001+FJ194">2001 FJ194</a></td>
+       <td class="rj">189.8</td>
+       <td class="rj">5.0</td>
+       <td class="rj">12.3</td>
+       <td class="rj">0.13</td>
+       <td class="rj">38.03</td>
+       <td class="rj">43.95</td>
+       <td class="rj">16.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.88</td>
+       <td class="rj">291</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DG70">2026 DG70</a></td>
+       <td class="rj">296.1</td>
+       <td class="rj">33.9</td>
+       <td class="rj">20.0</td>
+       <td class="rj">0.05</td>
+       <td class="rj">41.90</td>
+       <td class="rj">43.96</td>
+       <td class="rj">243.4</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.02</td>
+       <td class="rj">291</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+DQ166">2017 DQ166</a></td>
+       <td class="rj">258.4</td>
+       <td class="rj">26.5</td>
+       <td class="rj">10.7</td>
+       <td class="rj">0.14</td>
+       <td class="rj">37.74</td>
+       <td class="rj">44.03</td>
+       <td class="rj">288.2</td>
+       <td class="rj">0.003</td>
+       <td class="rj">50.33</td>
+       <td class="rj">292</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=500830">500830</a>) </td>
+       <td class="rj">125.0</td>
+       <td class="rj">49.2</td>
+       <td class="rj">8.3</td>
+       <td class="rj">0.17</td>
+       <td class="rj">36.64</td>
+       <td class="rj">44.04</td>
+       <td class="rj">44.1</td>
+       <td class="rj">0.003</td>
+       <td class="rj">51.44</td>
+       <td class="rj">292</td>
+       <td class="rj">8.0</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2014+TY114">2014 TY114</a></td>
+       <td class="rj">129.7</td>
+       <td class="rj">43.1</td>
+       <td class="rj">17.1</td>
+       <td class="rj">0.02</td>
+       <td class="rj">43.20</td>
+       <td class="rj">44.05</td>
+       <td class="rj">206.8</td>
+       <td class="rj">0.003</td>
+       <td class="rj">44.89</td>
+       <td class="rj">292</td>
+       <td class="rj">7.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2022+GP4">2022 GP4</a></td>
+       <td class="rj">142.4</td>
+       <td class="rj">11.3</td>
+       <td class="rj">9.5</td>
+       <td class="rj">0.15</td>
+       <td class="rj">37.23</td>
+       <td class="rj">44.05</td>
+       <td class="rj">37.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">50.88</td>
+       <td class="rj">292</td>
+       <td class="rj">8.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2009+KO30">2009 KO30</a></td>
+       <td class="rj">345.7</td>
+       <td class="rj">54.0</td>
+       <td class="rj">9.4</td>
+       <td class="rj">0.07</td>
+       <td class="rj">40.84</td>
+       <td class="rj">44.10</td>
+       <td class="rj">235.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.36</td>
+       <td class="rj">293</td>
+       <td class="rj">8.6</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=612548">612548</a>) </td>
+       <td class="rj">164.9</td>
+       <td class="rj">10.0</td>
+       <td class="rj">8.9</td>
+       <td class="rj">0.10</td>
+       <td class="rj">39.61</td>
+       <td class="rj">44.12</td>
+       <td class="rj">48.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">48.64</td>
+       <td class="rj">293</td>
+       <td class="rj">7.2</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2013+VO71">2013 VO71</a></td>
+       <td class="rj">147.6</td>
+       <td class="rj">26.5</td>
+       <td class="rj">15.8</td>
+       <td class="rj">0.15</td>
+       <td class="rj">37.53</td>
+       <td class="rj">44.13</td>
+       <td class="rj">219.7</td>
+       <td class="rj">0.003</td>
+       <td class="rj">50.73</td>
+       <td class="rj">293</td>
+       <td class="rj">6.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DT69">2026 DT69</a></td>
+       <td class="rj">7.6</td>
+       <td class="rj">28.5</td>
+       <td class="rj">9.2</td>
+       <td class="rj">0.11</td>
+       <td class="rj">39.38</td>
+       <td class="rj">44.19</td>
+       <td class="rj">168.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.00</td>
+       <td class="rj">294</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2003+QB112">2003 QB112</a></td>
+       <td class="rj">320.3</td>
+       <td class="rj">13.7</td>
+       <td class="rj">11.3</td>
+       <td class="rj">0.11</td>
+       <td class="rj">39.43</td>
+       <td class="rj">44.19</td>
+       <td class="rj">47.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">48.96</td>
+       <td class="rj">294</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2022+FR6">2022 FR6</a></td>
+       <td class="rj">298.0</td>
+       <td class="rj">21.2</td>
+       <td class="rj">7.1</td>
+       <td class="rj">0.07</td>
+       <td class="rj">41.19</td>
+       <td class="rj">44.20</td>
+       <td class="rj">254.4</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.21</td>
+       <td class="rj">294</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+BQ239">2017 BQ239</a></td>
+       <td class="rj">31.9</td>
+       <td class="rj">42.2</td>
+       <td class="rj">7.3</td>
+       <td class="rj">0.11</td>
+       <td class="rj">39.50</td>
+       <td class="rj">44.25</td>
+       <td class="rj">109.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.00</td>
+       <td class="rj">294</td>
+       <td class="rj">6.8</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2019+QZ109">2019 QZ109</a></td>
+       <td class="rj">248.1</td>
+       <td class="rj">2.6</td>
+       <td class="rj">5.6</td>
+       <td class="rj">0.07</td>
+       <td class="rj">41.21</td>
+       <td class="rj">44.31</td>
+       <td class="rj">100.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">47.41</td>
+       <td class="rj">295</td>
+       <td class="rj">8.9</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=437915">437915</a>) </td>
+       <td class="rj">25.8</td>
+       <td class="rj">22.2</td>
+       <td class="rj">6.6</td>
+       <td class="rj">0.14</td>
+       <td class="rj">38.23</td>
+       <td class="rj">44.40</td>
+       <td class="rj">185.2</td>
+       <td class="rj">0.003</td>
+       <td class="rj">50.57</td>
+       <td class="rj">296</td>
+       <td class="rj">6.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+DM162">2017 DM162</a></td>
+       <td class="rj">21.3</td>
+       <td class="rj">25.3</td>
+       <td class="rj">9.0</td>
+       <td class="rj">0.12</td>
+       <td class="rj">39.18</td>
+       <td class="rj">44.45</td>
+       <td class="rj">141.8</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.72</td>
+       <td class="rj">296</td>
+       <td class="rj">9.1</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2003+GM53">2003 GM53</a></td>
+       <td class="rj">199.3</td>
+       <td class="rj">2.9</td>
+       <td class="rj">6.5</td>
+       <td class="rj">0.05</td>
+       <td class="rj">42.18</td>
+       <td class="rj">44.45</td>
+       <td class="rj">0.0</td>
+       <td class="rj">0.003</td>
+       <td class="rj">46.73</td>
+       <td class="rj">296</td>
+       <td class="rj">6.9</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=1999+JA132">1999 JA132</a></td>
+       <td class="rj">181.6</td>
+       <td class="rj">0.9</td>
+       <td class="rj">7.0</td>
+       <td class="rj">0.00</td>
+       <td class="rj">44.53</td>
+       <td class="rj">44.58</td>
+       <td class="rj">359.9</td>
+       <td class="rj">0.003</td>
+       <td class="rj">44.62</td>
+       <td class="rj">298</td>
+       <td class="rj">7.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+DT64">2026 DT64</a></td>
+       <td class="rj">242.5</td>
+       <td class="rj">6.6</td>
+       <td class="rj">11.4</td>
+       <td class="rj">0.16</td>
+       <td class="rj">37.57</td>
+       <td class="rj">44.61</td>
+       <td class="rj">324.2</td>
+       <td class="rj">0.003</td>
+       <td class="rj">51.65</td>
+       <td class="rj">298</td>
+       <td class="rj">7.3</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2026+GT27">2026 GT27</a></td>
+       <td class="rj">265.7</td>
+       <td class="rj">2.8</td>
+       <td class="rj">6.5</td>
+       <td class="rj">0.11</td>
+       <td class="rj">39.87</td>
+       <td class="rj">44.64</td>
+       <td class="rj">332.7</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.42</td>
+       <td class="rj">298</td>
+       <td class="rj">6.7</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=511555">511555</a>) </td>
+       <td class="rj">2.5</td>
+       <td class="rj">15.2</td>
+       <td class="rj">18.3</td>
+       <td class="rj">0.10</td>
+       <td class="rj">40.16</td>
+       <td class="rj">44.67</td>
+       <td class="rj">19.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.19</td>
+       <td class="rj">299</td>
+       <td class="rj">7.5</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=525257">525257</a>) </td>
+       <td class="rj">295.7</td>
+       <td class="rj">23.5</td>
+       <td class="rj">7.4</td>
+       <td class="rj">0.11</td>
+       <td class="rj">39.95</td>
+       <td class="rj">44.73</td>
+       <td class="rj">70.2</td>
+       <td class="rj">0.003</td>
+       <td class="rj">49.52</td>
+       <td class="rj">299</td>
+       <td class="rj">6.8</td>
+      </tr>
+      <tr>
+          <td>(<a href="/db_search/show_object?object_id=182294">182294</a>) </td>
+       <td class="rj">204.8</td>
+       <td class="rj">45.0</td>
+       <td class="rj">10.7</td>
+       <td class="rj">0.16</td>
+       <td class="rj">37.66</td>
+       <td class="rj">44.80</td>
+       <td class="rj">6.6</td>
+       <td class="rj">0.003</td>
+       <td class="rj">51.93</td>
+       <td class="rj">300</td>
+       <td class="rj">6.7</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2017+BJ233">2017 BJ233</a></td>
+       <td class="rj">153.6</td>
+       <td class="rj">33.9</td>
+       <td class="rj">6.5</td>
+       <td class="rj">0.12</td>
+       <td class="rj">39.35</td>
+       <td class="rj">44.82</td>
+       <td class="rj">10.5</td>
+       <td class="rj">0.003</td>
+       <td class="rj">50.29</td>
+       <td class="rj">300</td>
+       <td class="rj">9.4</td>
+      </tr>
+      <tr>
+          <td><a href="/db_search/show_object?object_id=2016+RP82">2016 RP82</a></td>
+       <td class="rj">349.5</td>
+       <td class="rj">15.8</td>
+       <td class="rj">19.7</td>
+       <td class="rj">0.20</td>
+       <td class="rj">35.83</td>
+       <td class="rj">44.83</td>
+       <td class="rj">0.9</td>
+       <td class="rj">0.003</td>
+       <td class="rj">53.82</td>
+       <td class="rj">300</td>
+       <td class="rj">7.5</td>
+      </tr>
+   </tbody>
+  </table>
+
+
+  <!-- cf. body-top.inc for the opening tags -->
+      </div>  <!-- closes #main -->
+    </div>    <!-- closes .w1 -->
+  </div>      <!-- closes #wrapper -->
+
+  <!-- footer -->
+  <footer id="footer">
+    <div class="holder">
+      <nav class="nav" style="padding-top:20px;">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="https://mpc-service.atlassian.net/servicedesk/customer/portals">Helpdesk</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://www.cfa.harvard.edu">
+        <img
+          src="/images/CfA_Logo_Vertical_CMYK.png"
+          alt="Center for Astrophysics | Harvard &amp; Smithsonian"
+          width="110" height="47"
+          style="padding-top:10px;"
+        >
+      </a>
+      <div class="copy" style="padding-top:20px; padding-bottom:20px;">
+        The Minor Planet Center is hosted by the Center for Astrophysics | Harvard &amp; Smithsonian.
+        <center>The Minor Planet Center is funded by NASA.</center>
+      </div>
+    </div>
+  </footer>
+
+  <script type="text/javascript">
+    $(window).on('load', (function() {
+      $("table").tablesorter();
+    }));
+  </script>
+
+  <script type="text/javascript">
+    var _tag=new WebTrends();
+    _tag.dcsGetId();
+    _tag.dcsCollect();
+  </script>
+
+  <noscript>
+    <div>
+      <img alt="DCSIMG" id="DCSIMG" width="1" height="1"
+        src="//logs1.smithsonian.museum/dcsa7yzrmbdzpxzrosrn4tyep_5i1d/njs.gif?dcsuri=/nojavascript&amp;WT.js=No&amp;WT.tv=9.4.0&amp;dcssip=www.minorplanetcenter.net"/>
+    </div>
+  </noscript>
+</body>
+
+</html>
