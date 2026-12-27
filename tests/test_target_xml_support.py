@@ -58,7 +58,8 @@ _EXISTING_XML = """<?xml version='1.0' encoding='UTF-8'?>
 def _body(key: str) -> dict[str, Any]:
     """A private, deep copy of one standard-body dictionary, safe to modify."""
 
-    return copy.deepcopy(STANDARD_BODY_DICT[key])
+    body: dict[str, Any] = copy.deepcopy(STANDARD_BODY_DICT[key])
+    return body
 
 
 def _install_existing_product(tmp_path: pathlib.Path,
